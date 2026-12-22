@@ -10,9 +10,9 @@ Reproducibility repository for the bare-metal CPU package energy experiments mea
 
 | Experiment | Scope | Headline finding (package energy above idle) |
 |---|---|---|
-| **E36b** | 6 non-Silesia files (`30.6 MB`/pass), L1 / L6 / L9 / Decompress, 2 runs × 12 paired blocks (`0/504` invalid) | `rattle-faster` uses **44.5%–48.1% less** excess energy than PGO `zlib-rs` (`1.80×–1.93×`) and **72.0%–75.4% less** than CPython/`zlib 1.3` (`3.57×–4.06×`), while producing **3.3%–18.1% smaller** archives. |
-| **E34** | 6 Silesia files (`61.7 MB`/pass), L6 + Decompress, 2 runs × 12 paired blocks (`0/360` invalid) | Turning proof checking off does not change `rattle-faster` runtime energy (`U/F = 1.007 [0.999, 1.017]`, `EQUIVALENT`). For `rattle-assembly`, `proved = False` ignores `--processor` (`proofs.bzl:299`) and drops AVX-512 (`V/A = 1.66×`). |
-| **E35 v2** | Bazel build of `rattle-faster`, 16 threads, tmpfs, `n = 2` builds/cell | Clean proved build costs **26,088 J** (`212.3 s`) vs **233 J** (`3.1 s`) unproved (**93.5–138.9×**). Proved incremental re-check of 9 zlib crates costs **3,172 J** (`25.9 s`). See erratum below on unproved incremental. |
+| **E36b** | 6 non-Silesia files (`30.6 MB`/pass), L1 / L6 / L9 / Decompress, 2 runs × 12 paired blocks (`0/504` invalid) | `rattle-faster` uses **44.5%–48.1% less** excess energy than PGO `zlib-rs` (`1.80×–1.93×`) with **3.3%–18.1% smaller** archives, and **72.0%–75.4% less** than CPython/`zlib 1.3` (`3.57×–4.06×`), with archives 3.8% smaller to 0.2% larger. |
+| **E34** | 6 Silesia files (`61.7 MB`/pass), L6 + Decompress, 2 runs × 12 paired blocks (`0/360` invalid) | At L6, turning proof checking off does not change `rattle-faster` runtime energy (`U/F = 1.007 [0.999, 1.017]`, `EQUIVALENT`); decompress is provisional. For `rattle-assembly`, `proved = False` ignores `--processor` (`proofs.bzl:299`) and drops AVX-512 (`V/A = 1.66×`). |
+| **E35 v2** | Bazel build of `rattle-faster`, 16 threads, tmpfs, `n = 2` builds/cell | Clean proved build costs **26,088 J** (`212.3 s`) vs **233 J** (`3.1 s`) unproved (**93.5–138.9×**). The proved build also re-checks Rattle's logic and standard library. A proved rebuild after a comment-only edit costs **3,172 J** (`25.9 s`), without the final compile and link. See the erratum below. |
 
 ## Reproduce every table, report, and figure
 
