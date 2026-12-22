@@ -1,0 +1,112 @@
+E36b analysis (proposals). Package domain; non-Silesia corpus; ratios are arm / ref (above idle).
+
+== results/20261222-012201-36b-rattle-zlib-robustness/r001
+   knobs: governor=powersave epp=balance_performance no_turbo=0 smt=1 python=3.12.3 zlib=['1.3', '1.3'] max_khz=4900000 cpu=11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz
+   trials=252 invalid=0 warmup_active_s_max=1.76 end_temp=28.0 C; idle window median 20.398 J, CV 0.0075
+   -- compress L1
+   P python-zlib        n=12 act 0.725s call 0.688s above 24.270J (33.5W) out 33997209.0B /F: 4.069 CI95 [3.939, 4.147]
+   Z zlib-rs            n=12 act 0.300s call 0.258s above 10.740J (35.8W) out 41597892.0B /F: 1.801 CI95 [1.740, 1.840]
+   G zlib-rs-pgo        n=12 act 0.297s call 0.255s above 10.741J (36.2W) out 41597892.0B /F: 1.801 CI95 [1.748, 1.845]
+   F rattle-faster      n=12 act 0.179s call 0.141s above 5.964J (33.3W) out 34062003.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.178s call 0.139s above 6.202J (34.9W) out 33796449.0B /F: 1.040 CI95 [1.003, 1.063]
+   -- compress L6
+   P python-zlib        n=12 act 1.386s call 1.354s above 41.058J (29.6W) out 19687936.0B /F: 3.598 CI95 [3.557, 3.634]
+   Z zlib-rs            n=12 act 0.671s call 0.635s above 22.102J (32.9W) out 20059388.0B /F: 1.937 CI95 [1.916, 1.951]
+   G zlib-rs-pgo        n=12 act 0.669s call 0.634s above 22.049J (32.9W) out 20059388.0B /F: 1.932 CI95 [1.910, 1.954]
+   F rattle-faster      n=12 act 0.346s call 0.313s above 11.412J (33.0W) out 19390506.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.290s call 0.257s above 10.742J (37.0W) out 19470942.0B /F: 0.941 CI95 [0.931, 0.949]
+   -- compress L9
+   P python-zlib        n=12 act 1.764s call 1.739s above 47.062J (26.7W) out 9757509.0B /F: 3.741 CI95 [3.711, 3.787]
+   Z zlib-rs            n=12 act 0.717s call 0.685s above 23.251J (32.4W) out 9807341.0B /F: 1.848 CI95 [1.827, 1.867]
+   G zlib-rs-pgo        n=12 act 0.748s call 0.717s above 23.796J (31.8W) out 9807341.0B /F: 1.892 CI95 [1.876, 1.914]
+   F rattle-faster      n=12 act 0.373s call 0.344s above 12.579J (33.8W) out 9386214.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.372s call 0.343s above 12.803J (34.4W) out 9386214.0B /F: 1.018 CI95 [1.000, 1.038]
+   -- decompress
+   P python-zlib        n=12 act 0.618s call 0.593s above 19.445J (31.5W) out 244830344.0B /F: 3.488 CI95 [3.425, 3.598]
+   Z zlib-rs            n=12 act 0.281s call 0.249s above 9.953J (35.4W) out 244830344.0B /F: 1.785 CI95 [1.758, 1.845]
+   G zlib-rs-pgo        n=12 act 0.275s call 0.243s above 9.813J (35.6W) out 244830344.0B /F: 1.760 CI95 [1.727, 1.811]
+   F rattle-faster      n=12 act 0.160s call 0.130s above 5.575J (34.8W) out 244830344.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.157s call 0.127s above 5.350J (34.2W) out 244830344.0B /F: 0.960 CI95 [0.934, 0.996]
+
+== results/20261222-015302-36b-rattle-zlib-robustness/r001
+   knobs: governor=powersave epp=balance_performance no_turbo=0 smt=1 python=3.12.3 zlib=['1.3', '1.3'] max_khz=4900000 cpu=11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz
+   trials=252 invalid=0 warmup_active_s_max=1.76 end_temp=27.0 C; idle window median 20.393 J, CV 0.0049
+   -- compress L1
+   P python-zlib        n=12 act 0.725s call 0.688s above 24.219J (33.4W) out 33997209.0B /F: 4.066 CI95 [3.974, 4.137]
+   Z zlib-rs            n=12 act 0.299s call 0.258s above 10.635J (35.5W) out 41597892.0B /F: 1.785 CI95 [1.744, 1.822]
+   G zlib-rs-pgo        n=12 act 0.297s call 0.256s above 10.710J (36.1W) out 41597892.0B /F: 1.798 CI95 [1.759, 1.824]
+   F rattle-faster      n=12 act 0.179s call 0.142s above 5.957J (33.3W) out 34062003.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.177s call 0.139s above 6.022J (34.0W) out 33796449.0B /F: 1.011 CI95 [0.990, 1.034]
+   -- compress L6
+   P python-zlib        n=12 act 1.388s call 1.354s above 40.937J (29.5W) out 19687936.0B /F: 3.597 CI95 [3.544, 3.628]
+   Z zlib-rs            n=12 act 0.671s call 0.635s above 21.930J (32.7W) out 20059388.0B /F: 1.927 CI95 [1.900, 1.949]
+   G zlib-rs-pgo        n=12 act 0.670s call 0.634s above 21.933J (32.7W) out 20059388.0B /F: 1.927 CI95 [1.898, 1.938]
+   F rattle-faster      n=12 act 0.345s call 0.313s above 11.380J (33.0W) out 19390506.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.290s call 0.257s above 10.764J (37.1W) out 19470942.0B /F: 0.946 CI95 [0.928, 0.953]
+   -- compress L9
+   P python-zlib        n=12 act 1.766s call 1.742s above 47.051J (26.6W) out 9757509.0B /F: 3.754 CI95 [3.723, 3.799]
+   Z zlib-rs            n=12 act 0.717s call 0.685s above 23.130J (32.2W) out 9807341.0B /F: 1.845 CI95 [1.835, 1.868]
+   G zlib-rs-pgo        n=12 act 0.748s call 0.717s above 23.742J (31.7W) out 9807341.0B /F: 1.894 CI95 [1.886, 1.915]
+   F rattle-faster      n=12 act 0.372s call 0.344s above 12.535J (33.7W) out 9386214.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.373s call 0.343s above 12.679J (34.0W) out 9386214.0B /F: 1.012 CI95 [1.000, 1.024]
+   -- decompress
+   P python-zlib        n=12 act 0.617s call 0.592s above 19.243J (31.2W) out 244830344.0B /F: 3.594 CI95 [3.540, 3.648]
+   Z zlib-rs            n=12 act 0.280s call 0.248s above 9.918J (35.4W) out 244830344.0B /F: 1.853 CI95 [1.826, 1.913]
+   G zlib-rs-pgo        n=12 act 0.276s call 0.243s above 9.843J (35.6W) out 244830344.0B /F: 1.838 CI95 [1.798, 1.892]
+   F rattle-faster      n=12 act 0.160s call 0.130s above 5.354J (33.4W) out 244830344.0B /F: (ref)
+   A rattle-assembly    n=12 act 0.158s call 0.127s above 5.322J (33.7W) out 244830344.0B /F: 0.994 CI95 [0.973, 1.023]
+
+== pooled (2 repeats)
+   compress L1  P/F python-zlib        4.064 CI95 [3.997, 4.122]; per-repeat 4.066 – 4.069
+   compress L1  Z/F zlib-rs            1.797 CI95 [1.766, 1.823]; per-repeat 1.785 – 1.801
+   compress L1  G/F zlib-rs-pgo        1.802 CI95 [1.771, 1.827]; per-repeat 1.798 – 1.801
+   compress L1  A/F rattle-assembly    1.013 CI95 [1.003, 1.044]; per-repeat 1.011 – 1.040
+   compress L6  P/F python-zlib        3.593 CI95 [3.566, 3.623]; per-repeat 3.597 – 3.598
+   compress L6  Z/F zlib-rs            1.938 CI95 [1.921, 1.948]; per-repeat 1.927 – 1.937
+   compress L6  G/F zlib-rs-pgo        1.928 CI95 [1.909, 1.940]; per-repeat 1.927 – 1.932
+   compress L6  A/F rattle-assembly    0.943 CI95 [0.934, 0.950]; per-repeat 0.941 – 0.946
+   compress L9  P/F python-zlib        3.749 CI95 [3.721, 3.779]; per-repeat 3.741 – 3.754
+   compress L9  Z/F zlib-rs            1.847 CI95 [1.834, 1.860]; per-repeat 1.845 – 1.848
+   compress L9  G/F zlib-rs-pgo        1.893 CI95 [1.882, 1.907]; per-repeat 1.892 – 1.894
+   compress L9  A/F rattle-assembly    1.016 CI95 [1.002, 1.024]; per-repeat 1.012 – 1.018
+   decompress   P/F python-zlib        3.573 CI95 [3.493, 3.623]; per-repeat 3.488 – 3.594
+   decompress   Z/F zlib-rs            1.835 CI95 [1.798, 1.876]; per-repeat 1.785 – 1.853
+   decompress   G/F zlib-rs-pgo        1.816 CI95 [1.773, 1.852]; per-repeat 1.760 – 1.838
+   decompress   A/F rattle-assembly    0.989 CI95 [0.964, 1.005]; per-repeat 0.960 – 0.994
+
+Rules (pre-registered NOTEBOOK:2026-12-21-E36b, proposals):
+   E36b-validity: HELD (repeats=2, errors=0, consistency_issues=0, invalid=0); idle CV <= 0.03: yes
+   E36b-rattle-vs-zlib-rs-pgo [compress L1]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-zlib-rs-pgo [compress L6]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-zlib-rs-pgo [compress L9]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-zlib-rs-pgo [decompress]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-zlib-rs [compress L1]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-zlib-rs [compress L6]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-zlib-rs [compress L9]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-zlib-rs [decompress]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-python [compress L1]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-python [compress L6]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-python [compress L9]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-rattle-vs-python [decompress]: RATTLE LESS  (per repeat: RATTLE LESS, RATTLE LESS)
+   E36b-pgo-effect [compress L1]: EQUIVALENT  (per repeat: EQUIVALENT, EQUIVALENT)
+      (results/20261222-012201-36b-rattle-zlib-robustness/r001: G/Z = 1.000 CI95 [0.990, 1.013] -> EQUIVALENT)
+      (results/20261222-015302-36b-rattle-zlib-robustness/r001: G/Z = 1.007 CI95 [0.990, 1.020] -> EQUIVALENT)
+      (pooled, descriptive: G/Z = 1.003 CI95 [0.992, 1.013])
+   E36b-pgo-effect [compress L6]: EQUIVALENT  (per repeat: EQUIVALENT, EQUIVALENT)
+      (results/20261222-012201-36b-rattle-zlib-robustness/r001: G/Z = 0.998 CI95 [0.993, 1.004] -> EQUIVALENT)
+      (results/20261222-015302-36b-rattle-zlib-robustness/r001: G/Z = 1.000 CI95 [0.984, 1.003] -> EQUIVALENT)
+      (pooled, descriptive: G/Z = 0.995 CI95 [0.991, 1.000])
+   E36b-pgo-effect [compress L9]: provisional (provisional, EQUIVALENT)  (per repeat: provisional, EQUIVALENT)
+      (results/20261222-012201-36b-rattle-zlib-robustness/r001: G/Z = 1.023 CI95 [1.019, 1.033] -> provisional)
+      (results/20261222-015302-36b-rattle-zlib-robustness/r001: G/Z = 1.026 CI95 [1.021, 1.030] -> EQUIVALENT)
+      (pooled, descriptive: G/Z = 1.025 CI95 [1.022, 1.030])
+   E36b-pgo-effect [decompress]: provisional (provisional, EQUIVALENT)  (per repeat: provisional, EQUIVALENT)
+      (results/20261222-012201-36b-rattle-zlib-robustness/r001: G/Z = 0.986 CI95 [0.967, 1.003] -> provisional)
+      (results/20261222-015302-36b-rattle-zlib-robustness/r001: G/Z = 0.992 CI95 [0.972, 1.007] -> EQUIVALENT)
+      (pooled, descriptive: G/Z = 0.990 CI95 [0.973, 0.999])
+   E36b-assembly-vs-faster [compress L1]: provisional (provisional, provisional)  (per repeat: provisional, provisional)
+   E36b-assembly-vs-faster [compress L6]: ASSEMBLY LESS  (per repeat: ASSEMBLY LESS, ASSEMBLY LESS)
+   E36b-assembly-vs-faster [compress L9]: provisional (provisional, EQUIVALENT)  (per repeat: provisional, EQUIVALENT)
+   E36b-assembly-vs-faster [decompress]: provisional (provisional, EQUIVALENT)  (per repeat: provisional, EQUIVALENT)
+
+unknown / scope: governor, EPP, turbo, SMT recorded not controlled; one CPU model (i7-11700F); PGO trained on Silesia (zero test overlap); decompress streams made by zlib 1.3 L6 with stdout=/dev/null.

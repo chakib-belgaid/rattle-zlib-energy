@@ -1,0 +1,41 @@
+E35 analysis (proposals). Package domain; energy above idle = build energy - idle power x build time.
+
+== results/20261220-035119-35-rattle-build-energy-v2/r001  knobs: governor=powersave epp=balance_performance no_turbo=0 smt=1 nproc=16
+   warm-up: P rc=0 213.1 s, U rc=0 0.3 s
+   nonce roots (10): examples/zlib/benchmark/drivers/rattle/src/main.rt examples/zlib/blocks/src/lib.rt examples/zlib/bytes/src/lib.rt examples/zlib/common/src/lib.rt examples/zlib/deflate/src/lib.rt examples/zlib/format/src/lib.rt examples/zlib/inflate/src/lib.rt examples/zlib/lemmas/src/lib.rt examples/zlib/variants/faster/src/lib.rt examples/zlib/zip/src/lib.rt
+   round mode kind         rc   wall_s  pkg_J    idle_W  above_idle_J  cpu_s  temp_C   sha256
+       0 P    clean          0    212.7    27133    3.93        26297    2079  39-89  234b4852d3380f18
+       0 P    incremental    0     25.9     3280    3.91         3178     292  40-69  234b4852d3380f18
+       0 U    clean          0      2.9      200    3.67          189      10  35-48  4ceceb6f8391acf6
+       0 U    incremental    0      0.2       13    3.70           12       1  32-32  4ceceb6f8391acf6
+       1 U    clean          0      3.3      289    3.58          277      19  29-46  4ceceb6f8391acf6
+       1 U    incremental    0      0.2       11    3.77           11       1  28-28  4ceceb6f8391acf6
+       1 P    clean          0    211.8    26628    3.53        25879    2062  28-84  234b4852d3380f18
+       1 P    incremental    0     25.9     3266    3.86         3166     292  40-64  234b4852d3380f18
+
+   medians by cell:
+   clean        P: wall 212.3 s, above idle 26088 J, total 26880 J, cpu 2071 s (n=2)
+   clean        U: wall 3.1 s, above idle 233 J, total 244 J, cpu 14 s (n=2)
+   incremental  P: wall 25.9 s, above idle 3172 J, total 3273 J, cpu 292 s (n=2)
+   incremental  U: wall 0.2 s, above idle 12 J, total 12 J, cpu 1 s (n=2)
+
+   driver sha256 per mode (clean builds): {'P': ['234b4852d3380f185ca1e8ad44ea0918f3574f7b0f63ced1a11da76a83e90856'], 'U': ['4ceceb6f8391acf6803bd982d6c1dfb8516e8fa9fd853a33655591ddf18ce8b1']}; deterministic=True
+
+Rules (pre-registered NOTEBOOK:2026-12-20-E35, proposals):
+   E35-validity (build part): HELD (all rc 0: True, deterministic: True); check-run.py VALID is checked separately
+   E35-proof-cost-clean: HELD; P/U above idle range 93.52 – 138.91 (P [26297, 25879] J, U [189, 277] J)
+   E35-proof-cost-incremental: HELD; P/U above idle range 256.21 – 295.85 (P [3178, 3166] J, U [12, 11] J)
+
+Derived (descriptive, not a rule): break-even E34 passes = (E_build_P - E_build_U) / (E_run_X - E_run_F), per kind
+   clean        task c: extra build 25855 J; python-zlib 46.07 J vs rattle-faster 11.35 J per pass -> break-even 745 passes
+   clean        task c: extra build 25855 J; zlib-rs 23.06 J vs rattle-faster 11.35 J per pass -> break-even 2209 passes
+   clean        task c: extra build 25855 J; miniz_oxide 48.94 J vs rattle-faster 11.35 J per pass -> break-even 688 passes
+   clean        task d: extra build 25855 J; python-zlib 17.10 J vs rattle-faster 5.83 J per pass -> break-even 2294 passes
+   clean        task d: extra build 25855 J; zlib-rs 9.87 J vs rattle-faster 5.83 J per pass -> break-even 6407 passes
+   clean        task d: extra build 25855 J; miniz_oxide 12.70 J vs rattle-faster 5.83 J per pass -> break-even 3765 passes
+   incremental  task c: extra build 3161 J; python-zlib 46.07 J vs rattle-faster 11.35 J per pass -> break-even 91 passes
+   incremental  task c: extra build 3161 J; zlib-rs 23.06 J vs rattle-faster 11.35 J per pass -> break-even 270 passes
+   incremental  task c: extra build 3161 J; miniz_oxide 48.94 J vs rattle-faster 11.35 J per pass -> break-even 84 passes
+   incremental  task d: extra build 3161 J; python-zlib 17.10 J vs rattle-faster 5.83 J per pass -> break-even 280 passes
+   incremental  task d: extra build 3161 J; zlib-rs 9.87 J vs rattle-faster 5.83 J per pass -> break-even 783 passes
+   incremental  task d: extra build 3161 J; miniz_oxide 12.70 J vs rattle-faster 5.83 J per pass -> break-even 460 passes

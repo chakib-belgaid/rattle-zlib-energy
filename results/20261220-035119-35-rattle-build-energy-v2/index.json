@@ -1,0 +1,142 @@
+{
+  "run_id": "20261220-035119-35-rattle-build-energy-v2",
+  "experiment": "35-rattle-build-energy-v2",
+  "experiment_hash": "340c12fca0ff034e",
+  "spec": {
+    "name": "E35 v2: build-time energy of Rattle's zlib driver, proof checking on vs off",
+    "question": "How much package energy above idle does building Rattle's zlib driver cost with proof checking on (as shipped) against off (proved = False), for clean and for incremental builds?",
+    "decision_rule": "Pre-registered in NOTEBOOK.md (2026-12-20 E35): E35-validity, E35-proof-cost-clean, E35-proof-cost-incremental",
+    "command": [
+      "python3",
+      "-B",
+      "run.py"
+    ],
+    "repeats": 1,
+    "timeout_seconds": 14400,
+    "cooldown_seconds": 60,
+    "params": {
+      "rule": "NOTEBOOK:2026-12-20-E35",
+      "chroot": "/mnt/e34/chroot",
+      "uid": 1000,
+      "home": "/home/b",
+      "workspace": "/home/b/rattle-src/rattle",
+      "target": "//examples/zlib/benchmark/drivers/rattle:driver",
+      "build_file": "examples/zlib/benchmark/drivers/rattle/BUILD.bazel",
+      "variant": "faster",
+      "rounds": 2,
+      "jobs": 16,
+      "local_memory_mb": 14000,
+      "idle_s": 60,
+      "settle_s": 30,
+      "build_timeout_s": 5400,
+      "threshold": 1.1
+    }
+  },
+  "params": {
+    "rule": "NOTEBOOK:2026-12-20-E35",
+    "chroot": "/mnt/e34/chroot",
+    "uid": 1000,
+    "home": "/home/b",
+    "workspace": "/home/b/rattle-src/rattle",
+    "target": "//examples/zlib/benchmark/drivers/rattle:driver",
+    "build_file": "examples/zlib/benchmark/drivers/rattle/BUILD.bazel",
+    "variant": "faster",
+    "rounds": 2,
+    "jobs": 16,
+    "local_memory_mb": 14000,
+    "idle_s": 60,
+    "settle_s": 30,
+    "build_timeout_s": 5400,
+    "threshold": 1.1
+  },
+  "started": "2026-12-20T03:51:19+00:00",
+  "repeats": [
+    {
+      "repeat": 1,
+      "returncode": 0,
+      "started": "2026-12-20T03:51:19+00:00",
+      "wall_s": 1540.201249686,
+      "rapl_j": {
+        "intel-rapl:0:package-0": 91554.124813,
+        "intel-rapl:0:0:core": 80718.874474
+      },
+      "temp_c_end": 42.0
+    }
+  ],
+  "system": {
+    "collected": "2026-12-20T03:51:19+00:00",
+    "hostname": "wattch-testbed",
+    "boot_id": "ddb073e0-3ceb-453d-8ef5-b0f29994ca6e",
+    "kernel": "7.0.0-44-generic",
+    "cmdline": "BOOT_IMAGE=/boot/vmlinuz root=LABEL=wattch-root ro rootwait quiet console=ttyS0,115200 console=tty0",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz",
+    "microcode": "0x65",
+    "nproc": 16,
+    "mem_total_kb": 32722848,
+    "cpufreq": {
+      "driver": "intel_pstate",
+      "governor": "powersave",
+      "epp": "balance_performance",
+      "min_khz": "800000",
+      "max_khz": "4800000",
+      "base_khz": "2500000",
+      "governors": [
+        "powersave"
+      ],
+      "epps": [
+        "balance_performance"
+      ],
+      "min_khz_all": [
+        "800000"
+      ],
+      "max_khz_all": [
+        "4800000",
+        "4900000"
+      ],
+      "n_cpus_checked": 16,
+      "per_cpu_mismatch": true
+    },
+    "intel_pstate": {
+      "status": "active",
+      "no_turbo": "0",
+      "hwp_dynamic_boost": "0",
+      "min_perf_pct": "16",
+      "max_perf_pct": "100"
+    },
+    "amd_pstate_status": null,
+    "sched_ext_state": "disabled",
+    "cpuidle": {
+      "driver": "intel_idle",
+      "states": [
+        "POLL",
+        "C1_ACPI",
+        "C2_ACPI",
+        "C3_ACPI"
+      ]
+    },
+    "smt": "1",
+    "rapl": {
+      "intel-rapl:0:package-0": {
+        "name": "package-0",
+        "max_energy_range_uj": 262143328850
+      },
+      "intel-rapl:0:0:core": {
+        "name": "core",
+        "max_energy_range_uj": 262143328850
+      }
+    },
+    "perf_power_pmu": false,
+    "board": {
+      "board_vendor": "ASUSTeK COMPUTER INC.",
+      "board_name": "PRIME H510M-K R2.0",
+      "bios_vendor": "American Megatrends Inc.",
+      "bios_version": "3006",
+      "bios_date": "03/23/2026"
+    },
+    "temp_c": 52.0,
+    "network": [
+      "<redacted-lan-ip>"
+    ]
+  },
+  "finished": "2026-12-20T04:17:00+00:00"
+}

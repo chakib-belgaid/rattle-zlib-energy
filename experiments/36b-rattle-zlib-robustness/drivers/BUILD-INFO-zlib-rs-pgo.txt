@@ -1,0 +1,4 @@
+rustc 1.98.0 (88d9e12ae 2026-08-18)
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+target-cpu=rocketlake, PGO trained on E34 Silesia (L1,L6,L9,D)
+c88135143cebc7d61334cdd348765b06380607b3c371d2489c547f9bab89146f  /out/zlib-rs-pgo

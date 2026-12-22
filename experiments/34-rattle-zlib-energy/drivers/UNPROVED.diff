@@ -1,0 +1,12 @@
+diff --git a/rattle/examples/zlib/benchmark/drivers/rattle/BUILD.bazel b/rattle/examples/zlib/benchmark/drivers/rattle/BUILD.bazel
+index 88c03634e..6dbca1f29 100644
+--- a/rattle/examples/zlib/benchmark/drivers/rattle/BUILD.bazel
++++ b/rattle/examples/zlib/benchmark/drivers/rattle/BUILD.bazel
+@@ -6,6 +6,7 @@ load("//examples/zlib:processor.bzl", "PROCESSOR")
+ 
+ rattle_binary(
+     name = "driver",
++    proved = False,
+     fallback = False,
+     o3 = True,
+     processor = PROCESSOR,

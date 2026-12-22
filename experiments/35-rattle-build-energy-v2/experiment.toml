@@ -1,0 +1,28 @@
+# 35-rattle-build-energy-v2: same method as 35-rattle-build-energy; v2 fixes the workspace check, which read an
+# empty `git status` as dirty (v1 run 20261220-034010 stopped there, rc 2, before any build).
+# package energy of building Rattle's zlib benchmark driver with proof checking on and off,
+# clean and incremental, inside the chroot prepared by tools/e34-build/lab-build-rattle.sh (tmpfs, 2026-12-20).
+name = "E35 v2: build-time energy of Rattle's zlib driver, proof checking on vs off"
+question = "How much package energy above idle does building Rattle's zlib driver cost with proof checking on (as shipped) against off (proved = False), for clean and for incremental builds?"
+decision_rule = "Pre-registered in NOTEBOOK.md (2026-12-20 E35): E35-validity, E35-proof-cost-clean, E35-proof-cost-incremental"
+command = ["python3", "-B", "run.py"]
+repeats = 1
+timeout_seconds = 14400
+cooldown_seconds = 60
+
+[params]
+rule = "NOTEBOOK:2026-12-20-E35"
+chroot = "/mnt/e34/chroot"
+uid = 1000
+home = "/home/b"
+workspace = "/home/b/rattle-src/rattle"
+target = "//examples/zlib/benchmark/drivers/rattle:driver"
+build_file = "examples/zlib/benchmark/drivers/rattle/BUILD.bazel"
+variant = "faster"
+rounds = 2                 # each round: clean + incremental for P and for U; order PU, UP
+jobs = 16
+local_memory_mb = 14000    # Bazel's RAM budget; the tmpfs shares the 31 GiB
+idle_s = 60                # idle window before each measured build
+settle_s = 30
+build_timeout_s = 5400
+threshold = 1.10           # P must exceed U by more than 10 % in every pairing

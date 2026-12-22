@@ -1,0 +1,142 @@
+{
+  "run_id": "20261220-025400-34-rattle-zlib-energy",
+  "experiment": "34-rattle-zlib-energy",
+  "experiment_hash": "b53b5a694117b135",
+  "spec": {
+    "name": "E34: zlib run-time energy, Rattle (proofs on/off) vs Rust vs Python",
+    "question": "At equal work, how much package energy above idle do Rattle's verified zlib drivers (proved and unproved builds, faster and assembly variants) use against zlib-rs, miniz_oxide and CPython's zlib, for level-6 compress and for decompress?",
+    "decision_rule": "Pre-registered in NOTEBOOK.md (2026-12-20 E34): E34-validity, E34-proof-runtime, E34-proof-assembly, E34-rattle-vs-rust, E34-rattle-vs-python",
+    "command": [
+      "python3",
+      "-B",
+      "run.py"
+    ],
+    "repeats": 1,
+    "timeout_seconds": 3600,
+    "cooldown_seconds": 60,
+    "params": {
+      "rule": "NOTEBOOK:2026-12-20-E34",
+      "seed": 3401,
+      "arms": "PZMFUAV",
+      "tasks": "cd",
+      "ref": "F",
+      "level": 6,
+      "decompress_repeats": 3,
+      "window_s": 6.0,
+      "settle_s": 1.0,
+      "max_active_frac": 0.8,
+      "blocks": 12,
+      "warmup_passes": 1,
+      "cpu": 2,
+      "housekeeping_cpu": 0,
+      "n_boot": 4000
+    }
+  },
+  "params": {
+    "rule": "NOTEBOOK:2026-12-20-E34",
+    "seed": 3401,
+    "arms": "PZMFUAV",
+    "tasks": "cd",
+    "ref": "F",
+    "level": 6,
+    "decompress_repeats": 3,
+    "window_s": 6.0,
+    "settle_s": 1.0,
+    "max_active_frac": 0.8,
+    "blocks": 12,
+    "warmup_passes": 1,
+    "cpu": 2,
+    "housekeeping_cpu": 0,
+    "n_boot": 4000
+  },
+  "started": "2026-12-20T02:54:01+00:00",
+  "repeats": [
+    {
+      "repeat": 1,
+      "returncode": 0,
+      "started": "2026-12-20T02:54:01+00:00",
+      "wall_s": 1382.764907313,
+      "rapl_j": {
+        "intel-rapl:0:package-0": 8817.668711,
+        "intel-rapl:0:0:core": 3467.889559
+      },
+      "temp_c_end": 47.0
+    }
+  ],
+  "system": {
+    "collected": "2026-12-20T02:54:01+00:00",
+    "hostname": "wattch-testbed",
+    "boot_id": "ddb073e0-3ceb-453d-8ef5-b0f29994ca6e",
+    "kernel": "7.0.0-44-generic",
+    "cmdline": "BOOT_IMAGE=/boot/vmlinuz root=LABEL=wattch-root ro rootwait quiet console=ttyS0,115200 console=tty0",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz",
+    "microcode": "0x65",
+    "nproc": 16,
+    "mem_total_kb": 32722848,
+    "cpufreq": {
+      "driver": "intel_pstate",
+      "governor": "powersave",
+      "epp": "balance_performance",
+      "min_khz": "800000",
+      "max_khz": "4800000",
+      "base_khz": "2500000",
+      "governors": [
+        "powersave"
+      ],
+      "epps": [
+        "balance_performance"
+      ],
+      "min_khz_all": [
+        "800000"
+      ],
+      "max_khz_all": [
+        "4800000",
+        "4900000"
+      ],
+      "n_cpus_checked": 16,
+      "per_cpu_mismatch": true
+    },
+    "intel_pstate": {
+      "status": "active",
+      "no_turbo": "0",
+      "hwp_dynamic_boost": "0",
+      "min_perf_pct": "16",
+      "max_perf_pct": "100"
+    },
+    "amd_pstate_status": null,
+    "sched_ext_state": "disabled",
+    "cpuidle": {
+      "driver": "intel_idle",
+      "states": [
+        "POLL",
+        "C1_ACPI",
+        "C2_ACPI",
+        "C3_ACPI"
+      ]
+    },
+    "smt": "1",
+    "rapl": {
+      "intel-rapl:0:package-0": {
+        "name": "package-0",
+        "max_energy_range_uj": 262143328850
+      },
+      "intel-rapl:0:0:core": {
+        "name": "core",
+        "max_energy_range_uj": 262143328850
+      }
+    },
+    "perf_power_pmu": false,
+    "board": {
+      "board_vendor": "ASUSTeK COMPUTER INC.",
+      "board_name": "PRIME H510M-K R2.0",
+      "bios_vendor": "American Megatrends Inc.",
+      "bios_version": "3006",
+      "bios_date": "03/23/2026"
+    },
+    "temp_c": 43.0,
+    "network": [
+      "<redacted-lan-ip>"
+    ]
+  },
+  "finished": "2026-12-20T03:17:04+00:00"
+}

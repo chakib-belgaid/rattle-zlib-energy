@@ -1,0 +1,26 @@
+# 34-rattle-zlib-energy: run-time package energy of zlib compress (level 6) and decompress at equal work, for
+# Rattle's verified codec built with proof checking on and off, two Rust codecs and CPython's zlib module.
+name = "E34: zlib run-time energy, Rattle (proofs on/off) vs Rust vs Python"
+question = "At equal work, how much package energy above idle do Rattle's verified zlib drivers (proved and unproved builds, faster and assembly variants) use against zlib-rs, miniz_oxide and CPython's zlib, for level-6 compress and for decompress?"
+decision_rule = "Pre-registered in NOTEBOOK.md (2026-12-20 E34): E34-validity, E34-proof-runtime, E34-proof-assembly, E34-rattle-vs-rust, E34-rattle-vs-python"
+command = ["python3", "-B", "run.py"]
+repeats = 1
+timeout_seconds = 3600
+cooldown_seconds = 60
+
+[params]
+rule = "NOTEBOOK:2026-12-20-E34"
+seed = 3401
+arms = "PZMFUAV"           # P python-zlib, Z zlib-rs, M miniz_oxide, F/U rattle-faster proved/unproved, A/V rattle-assembly proved/unproved
+tasks = "cd"               # c compress-zlib, d decompress-zlib
+ref = "F"                  # ratios are arm / ref
+level = 6
+decompress_repeats = 3     # the six streams, three times per process
+window_s = 6.0             # fixed wall time per trial window
+settle_s = 1.0             # pause after checking a trial's output, before the next window
+max_active_frac = 0.8      # abort if a warmup trial uses more than 80 % of the window
+blocks = 12
+warmup_passes = 1          # unmeasured pass over every arm x task before block 0
+cpu = 2
+housekeeping_cpu = 0
+n_boot = 4000

@@ -1,0 +1,11 @@
+3237c1496bb7566637d2bacf51c67d8c984d4e56
+f33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle
+bazel 9.3.1
+234b4852d3380f185ca1e8ad44ea0918f3574f7b0f63ced1a11da76a83e90856  rattle-faster
+8cd9c9f6383acd2ce65a82634cf020cef479115abbe2eeae9b266d799378c823  rattle-assembly
+4ceceb6f8391acf6803bd982d6c1dfb8516e8fa9fd853a33655591ddf18ce8b1  rattle-faster-unproved
+abebc650d6f8f78d351881897f8f27c06ff31b92c04cd7e1284e0049136829d6  rattle-assembly-unproved
+-rwxr-xr-x 1 root root 298168 Dec 20 02:43 rattle-assembly
+-rwxr-xr-x 1 root root 297808 Dec 20 02:44 rattle-assembly-unproved
+-rwxr-xr-x 1 root root 297816 Dec 20 02:43 rattle-faster
+-rwxr-xr-x 1 root root 297808 Dec 20 02:43 rattle-faster-unproved

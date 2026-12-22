@@ -1,0 +1,32 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Run reproducibility and integrity tests
+        run: python3 -B -m unittest discover -s tests -v
+      - name: Re-run analysis scripts against raw results
+        run: |
+          python3 -B scripts/analyze_e34.py \
+            results/20261220-025400-34-rattle-zlib-energy \
+            results/20261220-031705-34-rattle-zlib-energy > /tmp/e34.txt
+          diff -u results/reports/analysis-34-rattle-zlib.txt /tmp/e34.txt
+          python3 -B scripts/analyze_e35.py \
+            results/20261220-035119-35-rattle-build-energy-v2 \
+            --e34 results/20261220-025400-34-rattle-zlib-energy \
+                  results/20261220-031705-34-rattle-zlib-energy > /tmp/e35.txt
+          diff -u results/reports/analysis-35-rattle-build.txt /tmp/e35.txt
+          python3 -B scripts/analyze_e36b.py \
+            results/20261222-012201-36b-rattle-zlib-robustness \
+            results/20261222-015302-36b-rattle-zlib-robustness > /tmp/e36b.txt
+          diff -u results/reports/analysis-36b-robustness.txt /tmp/e36b.txt

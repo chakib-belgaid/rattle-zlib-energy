@@ -1,0 +1,32 @@
+# 36b-rattle-zlib-robustness: run-time package energy of zlib compress (levels 1, 6, 9) and low-I/O-dilution
+# decompress on a 6-file non-Silesia corpus (30.6 MB uncompressed), comparing Rattle faster/assembly against
+# zlib-rs (no-PGO and PGO trained on Silesia) and CPython zlib 1.3.
+name = "E36b: Rattle zlib robustness (non-Silesia corpus, levels 1/6/9, PGO zlib-rs, low-I/O decompress)"
+question = "Does Rattle's run-time package energy advantage over zlib-rs and Python hold on a non-Silesia corpus across levels 1, 6, and 9, against PGO-trained zlib-rs, and on low-I/O-dilution decompression?"
+decision_rule = "Pre-registered in NOTEBOOK.md (2026-12-21 E36b): E36b-validity, E36b-rattle-vs-zlib-rs-pgo, E36b-rattle-vs-zlib-rs, E36b-rattle-vs-python, E36b-pgo-effect, E36b-assembly-vs-faster"
+command = ["python3", "-B", "run.py"]
+repeats = 2
+timeout_seconds = 3600
+cooldown_seconds = 60
+
+[params]
+rule = "NOTEBOOK:2026-12-21-E36b"
+seed = 3601
+arms = "PZGFA"
+tasks = "169d"
+ref = "F"
+window_s = 6.0
+settle_s = 0.5
+max_active_frac = 0.8
+blocks = 12
+warmup_passes = 1
+cpu = 2
+housekeeping_cpu = 0
+n_boot = 4000
+decompress_devnull = true
+
+[params.task_repeats]
+1 = 3
+6 = 2
+9 = 1
+d = 8

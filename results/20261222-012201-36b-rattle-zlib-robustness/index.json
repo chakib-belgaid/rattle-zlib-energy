@@ -1,0 +1,152 @@
+{
+  "run_id": "20261222-012201-36b-rattle-zlib-robustness",
+  "experiment": "36b-rattle-zlib-robustness",
+  "experiment_hash": "bc5b89674cc9c0cb",
+  "spec": {
+    "name": "E36b: Rattle zlib robustness (non-Silesia corpus, levels 1/6/9, PGO zlib-rs, low-I/O decompress)",
+    "question": "Does Rattle's run-time package energy advantage over zlib-rs and Python hold on a non-Silesia corpus across levels 1, 6, and 9, against PGO-trained zlib-rs, and on low-I/O-dilution decompression?",
+    "decision_rule": "Pre-registered in NOTEBOOK.md (2026-12-21 E36b): E36b-validity, E36b-rattle-vs-zlib-rs-pgo, E36b-rattle-vs-zlib-rs, E36b-rattle-vs-python, E36b-pgo-effect, E36b-assembly-vs-faster",
+    "command": [
+      "python3",
+      "-B",
+      "run.py"
+    ],
+    "repeats": 2,
+    "timeout_seconds": 3600,
+    "cooldown_seconds": 60,
+    "params": {
+      "rule": "NOTEBOOK:2026-12-21-E36b",
+      "seed": 3601,
+      "arms": "PZGFA",
+      "tasks": "169d",
+      "ref": "F",
+      "window_s": 6.0,
+      "settle_s": 0.5,
+      "max_active_frac": 0.8,
+      "blocks": 12,
+      "warmup_passes": 1,
+      "cpu": 2,
+      "housekeeping_cpu": 0,
+      "n_boot": 4000,
+      "decompress_devnull": true,
+      "task_repeats": {
+        "1": 3,
+        "6": 2,
+        "9": 1,
+        "d": 8
+      }
+    }
+  },
+  "params": {
+    "rule": "NOTEBOOK:2026-12-21-E36b",
+    "seed": 3601,
+    "arms": "PZGFA",
+    "tasks": "169d",
+    "ref": "F",
+    "window_s": 6.0,
+    "settle_s": 0.5,
+    "max_active_frac": 0.8,
+    "blocks": 12,
+    "warmup_passes": 1,
+    "cpu": 2,
+    "housekeeping_cpu": 0,
+    "n_boot": 4000,
+    "decompress_devnull": true,
+    "task_repeats": {
+      "1": 3,
+      "6": 2,
+      "9": 1,
+      "d": 8
+    }
+  },
+  "started": "2026-12-22T01:22:01+00:00",
+  "repeats": [
+    {
+      "repeat": 1,
+      "returncode": 0,
+      "started": "2026-12-22T01:22:01+00:00",
+      "wall_s": 1799.577077997,
+      "rapl_j": {
+        "intel-rapl:0:package-0": 11449.492906,
+        "intel-rapl:0:0:core": 4564.362522
+      },
+      "temp_c_end": 29.0
+    }
+  ],
+  "system": {
+    "collected": "2026-12-22T01:22:01+00:00",
+    "hostname": "wattch-testbed",
+    "boot_id": "82c0cbf3-871a-4c92-af65-9a8c7c23022d",
+    "kernel": "7.0.0-44-generic",
+    "cmdline": "BOOT_IMAGE=/boot/vmlinuz root=LABEL=wattch-root ro rootwait quiet console=ttyS0,115200 console=tty0",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz",
+    "microcode": "0x65",
+    "nproc": 16,
+    "mem_total_kb": 32722856,
+    "cpufreq": {
+      "driver": "intel_pstate",
+      "governor": "powersave",
+      "epp": "balance_performance",
+      "min_khz": "800000",
+      "max_khz": "4800000",
+      "base_khz": "2500000",
+      "governors": [
+        "powersave"
+      ],
+      "epps": [
+        "balance_performance"
+      ],
+      "min_khz_all": [
+        "800000"
+      ],
+      "max_khz_all": [
+        "4800000",
+        "4900000"
+      ],
+      "n_cpus_checked": 16,
+      "per_cpu_mismatch": true
+    },
+    "intel_pstate": {
+      "status": "active",
+      "no_turbo": "0",
+      "hwp_dynamic_boost": "0",
+      "min_perf_pct": "16",
+      "max_perf_pct": "100"
+    },
+    "amd_pstate_status": null,
+    "sched_ext_state": "disabled",
+    "cpuidle": {
+      "driver": "intel_idle",
+      "states": [
+        "POLL",
+        "C1_ACPI",
+        "C2_ACPI",
+        "C3_ACPI"
+      ]
+    },
+    "smt": "1",
+    "rapl": {
+      "intel-rapl:0:package-0": {
+        "name": "package-0",
+        "max_energy_range_uj": 262143328850
+      },
+      "intel-rapl:0:0:core": {
+        "name": "core",
+        "max_energy_range_uj": 262143328850
+      }
+    },
+    "perf_power_pmu": false,
+    "board": {
+      "board_vendor": "ASUSTeK COMPUTER INC.",
+      "board_name": "PRIME H510M-K R2.0",
+      "bios_vendor": "American Megatrends Inc.",
+      "bios_version": "3006",
+      "bios_date": "03/23/2026"
+    },
+    "temp_c": 38.0,
+    "network": [
+      "<redacted-lan-ip>"
+    ]
+  },
+  "finished": "2026-12-22T01:52:01+00:00"
+}

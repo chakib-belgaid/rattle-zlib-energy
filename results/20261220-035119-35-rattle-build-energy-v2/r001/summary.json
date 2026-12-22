@@ -1,0 +1,113 @@
+{
+ "experiment": "35-rattle-build-energy-v2",
+ "params": {
+  "rule": "NOTEBOOK:2026-12-20-E35",
+  "chroot": "/mnt/e34/chroot",
+  "uid": 1000,
+  "home": "/home/b",
+  "workspace": "/home/b/rattle-src/rattle",
+  "target": "//examples/zlib/benchmark/drivers/rattle:driver",
+  "build_file": "examples/zlib/benchmark/drivers/rattle/BUILD.bazel",
+  "variant": "faster",
+  "rounds": 2,
+  "jobs": 16,
+  "local_memory_mb": 14000,
+  "idle_s": 60,
+  "settle_s": 30,
+  "build_timeout_s": 5400,
+  "threshold": 1.1
+ },
+ "domains": [
+  "core@intel-rapl:0:0",
+  "package-0@intel-rapl:0"
+ ],
+ "knobs": {
+  "governor": "powersave",
+  "epp": "balance_performance",
+  "no_turbo": "0",
+  "smt_active": "1",
+  "kernel": "7.0.0-44-generic",
+  "nproc": 16
+ },
+ "workspace": {
+  "status": "",
+  "info": "3237c1496bb7566637d2bacf51c67d8c984d4e56\nf33002fbf311d44a0c1d4df229dbcbed5bdb06e401a992fb12f615fdc35747e0  build/rattle\nbazel 9.3.1\n"
+ },
+ "bazel_info_rc": 0,
+ "warmup": {
+  "P": {
+   "rc": 0,
+   "wall_s": 213.1218781949974,
+   "sha256": "234b4852d3380f185ca1e8ad44ea0918f3574f7b0f63ced1a11da76a83e90856",
+   "stderr_tail": "ocessor` its body runs and not its machine code\nnote: `deflate::passes::next_pass` needs AVX-512, so without `--processor` its body runs and not its machine code\nnote: `checksum::block` needs AVX-512, so without `--processor` its body runs and not its machine code\nINFO: Found 1 target...\nTarget //examples/zlib/benchmark/drivers/rattle:driver up-to-date:\n  bazel-bin/examples/zlib/benchmark/drivers/rattle/driver\nINFO: Elapsed time: 213.080s, Critical Path: 205.44s\nINFO: 99 processes: 20 action cache hit, 2 internal, 97 processwrapper-sandbox.\nINFO: Build completed successfully, 99 total actions\n"
+  },
+  "U": {
+   "rc": 0,
+   "wall_s": 0.29232969700024114,
+   "sha256": "4ceceb6f8391acf6803bd982d6c1dfb8516e8fa9fd853a33655591ddf18ce8b1",
+   "stderr_tail": "INFO: Analyzed target //examples/zlib/benchmark/drivers/rattle:driver (1 packages loaded, 4 targets configured).\nINFO: Found 1 target...\nTarget //examples/zlib/benchmark/drivers/rattle:driver up-to-date:\n  bazel-bin/examples/zlib/benchmark/drivers/rattle/driver\nINFO: Elapsed time: 0.277s, Critical Path: 0.02s\nINFO: 4 processes: 5 action cache hit, 2 internal, 2 processwrapper-sandbox.\nINFO: Build completed successfully, 4 total actions\n"
+  }
+ },
+ "nonce_roots": [
+  "examples/zlib/benchmark/drivers/rattle/src/main.rt",
+  "examples/zlib/blocks/src/lib.rt",
+  "examples/zlib/bytes/src/lib.rt",
+  "examples/zlib/common/src/lib.rt",
+  "examples/zlib/deflate/src/lib.rt",
+  "examples/zlib/format/src/lib.rt",
+  "examples/zlib/inflate/src/lib.rt",
+  "examples/zlib/lemmas/src/lib.rt",
+  "examples/zlib/variants/faster/src/lib.rt",
+  "examples/zlib/zip/src/lib.rt"
+ ],
+ "builds": 8,
+ "compare": {
+  "clean": {
+   "kind": "clean",
+   "n_P": 2,
+   "n_U": 2,
+   "P_J": [
+    26297.46658379964,
+    25879.38264109471
+   ],
+   "U_J": [
+    189.31447233832597,
+    276.73774520274657
+   ],
+   "ratio_min": 93.51591204927496,
+   "ratio_max": 138.9089078029024,
+   "held": true,
+   "overlap": false
+  },
+  "incremental": {
+   "kind": "incremental",
+   "n_P": 2,
+   "n_U": 2,
+   "P_J": [
+    3178.2287731971005,
+    3165.9147425117358
+   ],
+   "U_J": [
+    12.356519558386548,
+    10.742622505612943
+   ],
+   "ratio_min": 256.2141165683652,
+   "ratio_max": 295.8522252398331,
+   "held": true,
+   "overlap": false
+  }
+ },
+ "driver_sha256": {
+  "P": [
+   "234b4852d3380f185ca1e8ad44ea0918f3574f7b0f63ced1a11da76a83e90856"
+  ],
+  "U": [
+   "4ceceb6f8391acf6803bd982d6c1dfb8516e8fa9fd853a33655591ddf18ce8b1"
+  ]
+ },
+ "all_rc0": true,
+ "deterministic": true,
+ "package_domain": "package-0@intel-rapl:0",
+ "proposal_note": "Rules applied by scripts/analyze-35-rattle-build.py (NOTEBOOK E35).",
+ "end_temp_c": 42.0
+}

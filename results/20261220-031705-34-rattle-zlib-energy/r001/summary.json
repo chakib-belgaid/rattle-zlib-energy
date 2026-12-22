@@ -1,0 +1,862 @@
+{
+ "experiment": "34-rattle-zlib-energy",
+ "repeat": 1,
+ "seed": 340201,
+ "params": {
+  "rule": "NOTEBOOK:2026-12-20-E34",
+  "seed": 3402,
+  "arms": "PZMFUAV",
+  "tasks": "cd",
+  "ref": "F",
+  "level": 6,
+  "decompress_repeats": 3,
+  "window_s": 6.0,
+  "settle_s": 1.0,
+  "max_active_frac": 0.8,
+  "blocks": 12,
+  "warmup_passes": 1,
+  "cpu": 2,
+  "housekeeping_cpu": 0,
+  "n_boot": 4000
+ },
+ "knobs": {
+  "governor": "powersave",
+  "epp": "balance_performance",
+  "max_khz": "4900000",
+  "no_turbo": "0",
+  "smt_active": "1",
+  "kernel": "7.0.0-44-generic",
+  "python": "3.12.3",
+  "zlib": [
+   "1.3",
+   "1.3"
+  ],
+  "cpu_model": "11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz"
+ },
+ "domains": [
+  "core@intel-rapl:0:0",
+  "package-0@intel-rapl:0"
+ ],
+ "corpus": [
+  "dickens",
+  "mr",
+  "ooffice",
+  "samba",
+  "x-ray",
+  "xml"
+ ],
+ "sha256": {
+  "corpus/SHA256SUMS": "a4104ce74476342bec16d5ea460f7aa0b00cc29e4a42234056aa3c0513e53e57",
+  "corpus/dickens.zip": "b0fcae3adb0334b5b3b73b1d1d06edfc5839c0bb7561255e0c490ab4682b46cc",
+  "corpus/mr.zip": "bfb3e0735c7d275d22b3bc5d142e3f5431aacb7d3f7d329c6c9fe51dc1dfea2e",
+  "corpus/ooffice.zip": "909880ebf9fc5702036b921935345450c43f9e352a6acb32100babafcf8f1d30",
+  "corpus/samba.zip": "285c06096c0e24b71e28705f489932482b23d823b306dddc1cd8d0a8145121a1",
+  "corpus/x-ray.zip": "f3d111158444a6cb42e7e60a46582755083c58f1657a55613f0edd64c5626ec6",
+  "corpus/xml.zip": "feeac237babe74e77ca1b7cd72d651ab0a722218ee3d2c07d519625b1a60fe50",
+  "drivers/zlib-rs": "6b7dad6be17241909a850974dce16f9df183c6b6ab627456c03da5c092f637e2",
+  "drivers/miniz_oxide": "7381550bf4b231f5ec6449c86e9bafb932e5408466723be9bc3cd0a4bc0b90dc",
+  "drivers/rattle-faster": "234b4852d3380f185ca1e8ad44ea0918f3574f7b0f63ced1a11da76a83e90856",
+  "drivers/rattle-faster-unproved": "4ceceb6f8391acf6803bd982d6c1dfb8516e8fa9fd853a33655591ddf18ce8b1",
+  "drivers/rattle-assembly": "8cd9c9f6383acd2ce65a82634cf020cef479115abbe2eeae9b266d799378c823",
+  "drivers/rattle-assembly-unproved": "abebc650d6f8f78d351881897f8f27c06ff31b92c04cd7e1284e0049136829d6",
+  "drivers/py_zlib.py": "1537a94d063504de1b82a544ec7fcf5e6d88ca4ee9b7b55434294f776abe9aea"
+ },
+ "stream_sha256": {
+  "dickens.z": "9d62ebdfb442d0ef2cbdb500cacbd061711ae07b77b77fdd55481ac8bb8b8bb1",
+  "mr.z": "fc18991951e532d82ecbf2cb0d96df0f80f22fffdc0b8d46357e885dee50f37c",
+  "ooffice.z": "fb8bd0d57082b1bed60241442de6322a0ce991c1e33ebac1118075cf01d55f14",
+  "samba.z": "d87fce6218a24fbc6cdfb4741d5bd849f97b2189a4fc56b32c791c3dc524fe3a",
+  "x-ray.z": "f253c18d472ec8f19fd9cf62ce623f5806a641cc48fc1e48e0d087c883a30432",
+  "xml.z": "e581632781ae394d86c1bbe5a5f97868e522dab188065a8508b63a71b0a86dd1"
+ },
+ "warmup_active_s_max": 1.6974313060018176,
+ "plan": [
+  {
+   "block": 0,
+   "order": [
+    "Ad",
+    "Md",
+    "Fd",
+    "Ac",
+    "I",
+    "Vc",
+    "Fc",
+    "Pc",
+    "Pd",
+    "Zd",
+    "Mc",
+    "Ud",
+    "Vd",
+    "Uc",
+    "Zc"
+   ]
+  },
+  {
+   "block": 1,
+   "order": [
+    "Zd",
+    "Fc",
+    "Fd",
+    "Mc",
+    "Ud",
+    "Ac",
+    "I",
+    "Uc",
+    "Pd",
+    "Vd",
+    "Vc",
+    "Pc",
+    "Zc",
+    "Ad",
+    "Md"
+   ]
+  },
+  {
+   "block": 2,
+   "order": [
+    "Zd",
+    "Fd",
+    "Ac",
+    "I",
+    "Fc",
+    "Pd",
+    "Pc",
+    "Vc",
+    "Ud",
+    "Md",
+    "Zc",
+    "Ad",
+    "Mc",
+    "Vd",
+    "Uc"
+   ]
+  },
+  {
+   "block": 3,
+   "order": [
+    "Fd",
+    "Ud",
+    "Mc",
+    "Vd",
+    "Pc",
+    "Zc",
+    "Uc",
+    "Ad",
+    "Zd",
+    "Vc",
+    "Ac",
+    "Pd",
+    "Fc",
+    "I",
+    "Md"
+   ]
+  },
+  {
+   "block": 4,
+   "order": [
+    "Zd",
+    "Md",
+    "Fc",
+    "Pc",
+    "Uc",
+    "Ud",
+    "Zc",
+    "Mc",
+    "Ac",
+    "Fd",
+    "Vd",
+    "Vc",
+    "Ad",
+    "I",
+    "Pd"
+   ]
+  },
+  {
+   "block": 5,
+   "order": [
+    "Fd",
+    "Md",
+    "Mc",
+    "Pc",
+    "Ud",
+    "Ac",
+    "Zd",
+    "I",
+    "Zc",
+    "Pd",
+    "Ad",
+    "Fc",
+    "Vd",
+    "Vc",
+    "Uc"
+   ]
+  },
+  {
+   "block": 6,
+   "order": [
+    "Uc",
+    "Pd",
+    "Ad",
+    "Md",
+    "Vc",
+    "Fc",
+    "Zc",
+    "I",
+    "Ac",
+    "Fd",
+    "Zd",
+    "Ud",
+    "Pc",
+    "Mc",
+    "Vd"
+   ]
+  },
+  {
+   "block": 7,
+   "order": [
+    "Zc",
+    "Md",
+    "Ad",
+    "Mc",
+    "Fd",
+    "I",
+    "Uc",
+    "Pc",
+    "Vd",
+    "Fc",
+    "Vc",
+    "Ud",
+    "Ac",
+    "Pd",
+    "Zd"
+   ]
+  },
+  {
+   "block": 8,
+   "order": [
+    "Pd",
+    "Uc",
+    "Ad",
+    "Zc",
+    "Ud",
+    "Fc",
+    "Zd",
+    "I",
+    "Vd",
+    "Ac",
+    "Mc",
+    "Fd",
+    "Md",
+    "Vc",
+    "Pc"
+   ]
+  },
+  {
+   "block": 9,
+   "order": [
+    "I",
+    "Pc",
+    "Fc",
+    "Fd",
+    "Uc",
+    "Ad",
+    "Zd",
+    "Mc",
+    "Ud",
+    "Vc",
+    "Pd",
+    "Zc",
+    "Ac",
+    "Md",
+    "Vd"
+   ]
+  },
+  {
+   "block": 10,
+   "order": [
+    "Ac",
+    "Uc",
+    "Zd",
+    "Pc",
+    "Pd",
+    "I",
+    "Fd",
+    "Ad",
+    "Mc",
+    "Ud",
+    "Vc",
+    "Vd",
+    "Zc",
+    "Md",
+    "Fc"
+   ]
+  },
+  {
+   "block": 11,
+   "order": [
+    "Uc",
+    "Vd",
+    "Fc",
+    "I",
+    "Mc",
+    "Fd",
+    "Zc",
+    "Pc",
+    "Ad",
+    "Zd",
+    "Ac",
+    "Pd",
+    "Vc",
+    "Ud",
+    "Md"
+   ]
+  }
+ ],
+ "metrics": {
+  "package-0@intel-rapl:0": {
+   "domain": "package-0@intel-rapl:0",
+   "n_trials": 180,
+   "n_invalid": 0,
+   "idle_window_J_median": 20.7440875,
+   "idle_window_J_cv": 0.005258887384648358,
+   "c": {
+    "P": {
+     "name": "python-zlib",
+     "n": 12,
+     "above_idle_J_median": 45.951786999999996,
+     "window_J_median": 66.65476749999999,
+     "active_J_median": 51.150321,
+     "active_s_median": 1.5485247935012012,
+     "call_s_median": 1.511001718,
+     "out_bytes_median": 22829388.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 4.06285779056504,
+      "ci95": [
+       4.011888516554274,
+       4.095240958943025
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 2.080351942906616
+    },
+    "Z": {
+     "name": "zlib-rs",
+     "n": 12,
+     "above_idle_J_median": 22.976351,
+     "window_J_median": 43.744791500000005,
+     "active_J_median": 25.2731595,
+     "active_s_median": 0.6884159750006802,
+     "call_s_median": 0.64740449,
+     "out_bytes_median": 23143420.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 2.0314693454491084,
+      "ci95": [
+       2.007909585682938,
+       2.0466003313204353
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.3653121209832417
+    },
+    "M": {
+     "name": "miniz_oxide",
+     "n": 12,
+     "above_idle_J_median": 48.785366499999995,
+     "window_J_median": 69.5937855,
+     "active_J_median": 54.462965,
+     "active_s_median": 1.6703796009987855,
+     "call_s_median": 1.6314580045,
+     "out_bytes_median": 22763514.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 4.313390605464281,
+      "ci95": [
+       4.26331895169609,
+       4.342192674060745
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 2.172081192529121
+    },
+    "F": {
+     "name": "rattle-faster",
+     "n": 12,
+     "above_idle_J_median": 11.310213000000001,
+     "window_J_median": 32.04014,
+     "active_J_median": 12.4551985,
+     "active_s_median": 0.34442745599881164,
+     "call_s_median": 0.3071890485,
+     "out_bytes_median": 22092670.0
+    },
+    "U": {
+     "name": "rattle-faster-unproved",
+     "n": 12,
+     "above_idle_J_median": 11.3799755,
+     "window_J_median": 32.1244605,
+     "active_J_median": 12.440794499999999,
+     "active_s_median": 0.345842126500429,
+     "call_s_median": 0.3076806275,
+     "out_bytes_median": 22092670.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.0061680978068228,
+      "ci95": [
+       0.9929659279250984,
+       1.019957165221165
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.0026317144681638
+    },
+    "A": {
+     "name": "rattle-assembly",
+     "n": 12,
+     "above_idle_J_median": 10.749759,
+     "window_J_median": 31.492381,
+     "active_J_median": 11.677094,
+     "active_s_median": 0.2914726419985527,
+     "call_s_median": 0.2540402215,
+     "out_bytes_median": 22089204.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 0.9504470870707739,
+      "ci95": [
+       0.9374254048089101,
+       0.9658494191757888
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 0.9829039760750109
+    },
+    "V": {
+     "name": "rattle-assembly-unproved",
+     "n": 12,
+     "above_idle_J_median": 17.794846,
+     "window_J_median": 38.553185,
+     "active_J_median": 19.6779285,
+     "active_s_median": 0.5529337269999814,
+     "call_s_median": 0.5157445555,
+     "out_bytes_median": 22089204.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.5733431368622322,
+      "ci95": [
+       1.5538965738033654,
+       1.5850864337366455
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.2032776698229157
+    }
+   },
+   "d": {
+    "P": {
+     "name": "python-zlib",
+     "n": 12,
+     "above_idle_J_median": 17.0059375,
+     "window_J_median": 37.7207285,
+     "active_J_median": 18.8735175,
+     "active_s_median": 0.5485216075012431,
+     "call_s_median": 0.488489204,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 2.8993641101356644,
+      "ci95": [
+       2.855179700300556,
+       2.957556739563119
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.4176496833171954
+    },
+    "Z": {
+     "name": "zlib-rs",
+     "n": 12,
+     "above_idle_J_median": 9.8366745,
+     "window_J_median": 30.5963565,
+     "active_J_median": 10.7035865,
+     "active_s_median": 0.27808156950050034,
+     "call_s_median": 0.2114100095,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.6770672600899938,
+      "ci95": [
+       1.6555226193611159,
+       1.7068054028436834
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.149896007519712
+    },
+    "M": {
+     "name": "miniz_oxide",
+     "n": 12,
+     "above_idle_J_median": 12.665220500000002,
+     "window_J_median": 33.423010500000004,
+     "active_J_median": 13.923243,
+     "active_s_median": 0.39110514350068115,
+     "call_s_median": 0.32396515849999996,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 2.159309697842561,
+      "ci95": [
+       2.1339208236025717,
+       2.1984890400861783
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.256129511147493
+    },
+    "F": {
+     "name": "rattle-faster",
+     "n": 12,
+     "above_idle_J_median": 5.8654025,
+     "window_J_median": 26.6079335,
+     "active_J_median": 6.396132,
+     "active_s_median": 0.1781838869992498,
+     "call_s_median": 0.112051614,
+     "out_bytes_median": 185223366.0
+    },
+    "U": {
+     "name": "rattle-faster-unproved",
+     "n": 12,
+     "above_idle_J_median": 5.9810935,
+     "window_J_median": 26.683495,
+     "active_J_median": 6.4066605,
+     "active_s_median": 0.17825216699930024,
+     "call_s_median": 0.112032564,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.0197243070701456,
+      "ci95": [
+       0.9878971558861749,
+       1.0393840644447307
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.0028398109157932
+    },
+    "A": {
+     "name": "rattle-assembly",
+     "n": 12,
+     "above_idle_J_median": 5.920700000000002,
+     "window_J_median": 26.606011000000002,
+     "active_J_median": 6.347243,
+     "active_s_median": 0.17516043649993662,
+     "call_s_median": 0.10936143,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.009427741744919,
+      "ci95": [
+       0.9863039266698611,
+       1.0289945261996276
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 0.999927747113469
+    },
+    "V": {
+     "name": "rattle-assembly-unproved",
+     "n": 12,
+     "above_idle_J_median": 5.868942500000001,
+     "window_J_median": 26.555077,
+     "active_J_median": 6.404708,
+     "active_s_median": 0.17819334500018158,
+     "call_s_median": 0.11207645599999999,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.000603539143307,
+      "ci95": [
+       0.9795522131686613,
+       1.0207961960323164
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 0.9980135060094013
+    }
+   }
+  },
+  "core@intel-rapl:0:0": {
+   "domain": "core@intel-rapl:0:0",
+   "n_trials": 180,
+   "n_invalid": 0,
+   "idle_window_J_median": 0.7047405,
+   "idle_window_J_cv": 0.03947895293450817,
+   "c": {
+    "P": {
+     "name": "python-zlib",
+     "n": 12,
+     "above_idle_J_median": 37.9689275,
+     "window_J_median": 38.669579,
+     "active_J_median": 38.0675905,
+     "active_s_median": 1.5485247935012012,
+     "call_s_median": 1.511001718,
+     "out_bytes_median": 22829388.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 3.991379501558595,
+      "ci95": [
+       3.982423314664337,
+       4.0090464075254895
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 3.783634881814427
+    },
+    "Z": {
+     "name": "zlib-rs",
+     "n": 12,
+     "above_idle_J_median": 19.4236865,
+     "window_J_median": 20.120645500000002,
+     "active_J_median": 19.430126,
+     "active_s_median": 0.6884159750006802,
+     "call_s_median": 0.64740449,
+     "out_bytes_median": 23143420.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 2.041861839284252,
+      "ci95": [
+       2.035344851401625,
+       2.0539327571966384
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.9687097229173995
+    },
+    "M": {
+     "name": "miniz_oxide",
+     "n": 12,
+     "above_idle_J_median": 40.187428,
+     "window_J_median": 40.903887,
+     "active_J_median": 40.288593,
+     "active_s_median": 1.6703796009987855,
+     "call_s_median": 1.6314580045,
+     "out_bytes_median": 22763514.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 4.224593289856868,
+      "ci95": [
+       4.214199512967051,
+       4.245513956105611
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 4.0022513215102675
+    },
+    "F": {
+     "name": "rattle-faster",
+     "n": 12,
+     "above_idle_J_median": 9.512733,
+     "window_J_median": 10.220219499999999,
+     "active_J_median": 9.4716555,
+     "active_s_median": 0.34442745599881164,
+     "call_s_median": 0.3071890485,
+     "out_bytes_median": 22092670.0
+    },
+    "U": {
+     "name": "rattle-faster-unproved",
+     "n": 12,
+     "above_idle_J_median": 9.526923,
+     "window_J_median": 10.212498,
+     "active_J_median": 9.453925,
+     "active_s_median": 0.345842126500429,
+     "call_s_median": 0.3076806275,
+     "out_bytes_median": 22092670.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.0014916848817264,
+      "ci95": [
+       0.9975707121052302,
+       1.0056066000049173
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 0.9992444878507748
+    },
+    "A": {
+     "name": "rattle-assembly",
+     "n": 12,
+     "above_idle_J_median": 9.198157,
+     "window_J_median": 9.896336999999999,
+     "active_J_median": 9.1443245,
+     "active_s_median": 0.2914726419985527,
+     "call_s_median": 0.2540402215,
+     "out_bytes_median": 22089204.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 0.9669310596649774,
+      "ci95": [
+       0.9629628695455235,
+       0.9706213160284844
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 0.9683096336629561
+    },
+    "V": {
+     "name": "rattle-assembly-unproved",
+     "n": 12,
+     "above_idle_J_median": 14.9280925,
+     "window_J_median": 15.644491,
+     "active_J_median": 14.929375,
+     "active_s_median": 0.5529337269999814,
+     "call_s_median": 0.5157445555,
+     "out_bytes_median": 22089204.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.569274834056627,
+      "ci95": [
+       1.5661149219990518,
+       1.5759443867995258
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.5307392370584607
+    }
+   },
+   "d": {
+    "P": {
+     "name": "python-zlib",
+     "n": 12,
+     "above_idle_J_median": 13.9606265,
+     "window_J_median": 14.669304499999999,
+     "active_J_median": 13.962549,
+     "active_s_median": 0.5485216075012431,
+     "call_s_median": 0.488489204,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 2.9039186165487227,
+      "ci95": [
+       2.8881907989743283,
+       2.9307098379607033
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 2.6626026623114316
+    },
+    "Z": {
+     "name": "zlib-rs",
+     "n": 12,
+     "above_idle_J_median": 8.234782,
+     "window_J_median": 8.93882,
+     "active_J_median": 8.1878455,
+     "active_s_median": 0.27808156950050034,
+     "call_s_median": 0.2114100095,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.7128985402639574,
+      "ci95": [
+       1.7040499207487902,
+       1.7252501772744628
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.6224713264301434
+    },
+    "M": {
+     "name": "miniz_oxide",
+     "n": 12,
+     "above_idle_J_median": 10.4783055,
+     "window_J_median": 11.188691500000001,
+     "active_J_median": 10.441440499999999,
+     "active_s_median": 0.39110514350068115,
+     "call_s_median": 0.32396515849999996,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 2.1795688331992027,
+      "ci95": [
+       2.1680731002515903,
+       2.1984319986411047
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 2.030842005882507
+    },
+    "F": {
+     "name": "rattle-faster",
+     "n": 12,
+     "above_idle_J_median": 4.807513,
+     "window_J_median": 5.5093855000000005,
+     "active_J_median": 4.747577,
+     "active_s_median": 0.1781838869992498,
+     "call_s_median": 0.112051614,
+     "out_bytes_median": 185223366.0
+    },
+    "U": {
+     "name": "rattle-faster-unproved",
+     "n": 12,
+     "above_idle_J_median": 4.8260685,
+     "window_J_median": 5.5343175,
+     "active_J_median": 4.756762,
+     "active_s_median": 0.17825216699930024,
+     "call_s_median": 0.112032564,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 1.0038596879509218,
+      "ci95": [
+       0.99537406530007,
+       1.014836721126195
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 1.004525368573319
+    },
+    "A": {
+     "name": "rattle-assembly",
+     "n": 12,
+     "above_idle_J_median": 4.7849915,
+     "window_J_median": 5.484086,
+     "active_J_median": 4.7164795,
+     "active_s_median": 0.17516043649993662,
+     "call_s_median": 0.10936143,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 0.995315353281416,
+      "ci95": [
+       0.9867196314452761,
+       1.0006534454125233
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 0.9954079270728105
+    },
+    "V": {
+     "name": "rattle-assembly-unproved",
+     "n": 12,
+     "above_idle_J_median": 4.801379000000001,
+     "window_J_median": 5.505815,
+     "active_J_median": 4.749164,
+     "active_s_median": 0.17819334500018158,
+     "call_s_median": 0.11207645599999999,
+     "out_bytes_median": 185223366.0,
+     "ratio_to_ref_above_idle": {
+      "ref": "F",
+      "point": 0.9987240804133032,
+      "ci95": [
+       0.9945995845642098,
+       1.0087637374229095
+      ],
+      "n_blocks": 12
+     },
+     "ratio_to_ref_window": 0.9993519240938938
+    }
+   }
+  }
+ },
+ "package_domain": "package-0@intel-rapl:0",
+ "proposal_note": "Ratios only; the pre-registered rules (NOTEBOOK E34) are applied by scripts/analyze-34-rattle-zlib.py.",
+ "end_temp_c": 48.0
+}

@@ -1,0 +1,10 @@
+03:54:54 warmup P: rc=0 wall=213s
+03:54:54 warmup U: rc=0 wall=0s
+03:59:58 round 0 P clean: rc=0 wall=213s pkg=27133J above_idle=26297J cpu=2079s
+04:01:54 round 0 P incremental: rc=0 wall=26s pkg=3280J above_idle=3178J cpu=292s
+04:03:57 round 0 U clean: rc=0 wall=3s pkg=200J above_idle=189J cpu=10s
+04:05:27 round 0 U incremental: rc=0 wall=0s pkg=13J above_idle=12J cpu=1s
+04:07:31 round 1 U clean: rc=0 wall=3s pkg=289J above_idle=277J cpu=19s
+04:09:01 round 1 U incremental: rc=0 wall=0s pkg=11J above_idle=11J cpu=1s
+04:14:33 round 1 P clean: rc=0 wall=212s pkg=26628J above_idle=25879J cpu=2062s
+04:16:29 round 1 P incremental: rc=0 wall=26s pkg=3266J above_idle=3166J cpu=292s
