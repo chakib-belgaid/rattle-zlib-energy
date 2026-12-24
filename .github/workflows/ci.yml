@@ -30,3 +30,7 @@ jobs:
             results/20261222-012201-36b-rattle-zlib-robustness \
             results/20261222-015302-36b-rattle-zlib-robustness > /tmp/e36b.txt
           diff -u results/reports/analysis-36b-robustness.txt /tmp/e36b.txt
+          python3 -B scripts/analyze_e39.py \
+            results/20261224-144019-39-rattle-check-energy \
+            results/20261224-153822-39-rattle-check-energy > /tmp/e39.txt
+          diff -u results/reports/analysis-39-check-energy.txt /tmp/e39.txt

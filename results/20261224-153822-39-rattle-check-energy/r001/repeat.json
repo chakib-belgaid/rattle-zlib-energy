@@ -1,0 +1,11 @@
+{
+  "repeat": 1,
+  "returncode": 0,
+  "started": "2026-12-24T15:38:22+00:00",
+  "wall_s": 3420.658635427,
+  "rapl_j": {
+    "intel-rapl:0:package-0": 75275.441571,
+    "intel-rapl:0:0:core": 55468.439605
+  },
+  "temp_c_end": 33.0
+}

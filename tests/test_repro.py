@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Reproducibility, raw-data integrity, and public-release hygiene tests."""
+import hashlib
 import json
 import re
 import subprocess
@@ -37,6 +38,25 @@ class ReproducibilityTests(unittest.TestCase):
         self.assertTrue(s["all_rc0"])
         self.assertTrue(s["deterministic"])
 
+    def test_e39_runs_valid(self):
+        for run_id, invalid in (("20261224-144019-39-rattle-check-energy", 2), ("20261224-153822-39-rattle-check-energy", 0)):
+            rdir = ROOT / "results" / run_id
+            idx = json.loads((rdir / "index.json").read_text())
+            self.assertEqual(idx["experiment_hash"], "d639ee13fae97185")
+            self.assertEqual(idx["repeats"][0]["returncode"], 0)
+            s = json.loads((rdir / "r001/summary.json").read_text())
+            self.assertNotIn("error", s)
+            self.assertTrue(s["copies_checked"])
+            self.assertEqual((s["windows"], s["windows_invalid"], len(s["files"])), (600, invalid, 150))
+
+    def test_e39_harness_is_the_one_that_ran(self):
+        exp = ROOT / "experiments/39-rattle-check-energy"
+        s = json.loads((ROOT / "results/20261224-144019-39-rattle-check-energy/r001/summary.json").read_text())
+        for name in ("run.py", "corpus_lib.py", "files.json"):
+            self.assertEqual(hashlib.sha256((exp / name).read_bytes()).hexdigest(), s["sha256"][name], name)
+        pinned = dict(reversed(line.split()) for line in (exp / "SHA256SUMS").read_text().splitlines())
+        self.assertEqual(pinned, {n: s["sha256"][n] for n in ("antt.xz", "corpus.tar.xz")})
+
     def test_reports_reproduce_byte_for_byte(self):
         cases = [
             (
@@ -58,6 +78,22 @@ class ReproducibilityTests(unittest.TestCase):
                  "results/20261222-012201-36b-rattle-zlib-robustness",
                  "results/20261222-015302-36b-rattle-zlib-robustness"],
                 "results/reports/analysis-36b-robustness.txt",
+            ),
+            (
+                ["scripts/analyze_e39.py",
+                 "results/20261224-144019-39-rattle-check-energy",
+                 "results/20261224-153822-39-rattle-check-energy"],
+                "results/reports/analysis-39-check-energy.txt",
+            ),
+            (
+                ["scripts/audit_e39.py",
+                 "results/20261224-144019-39-rattle-check-energy",
+                 "results/20261224-153822-39-rattle-check-energy"],
+                "results/reports/audit-39-check-energy.txt",
+            ),
+            (
+                ["tools/e39-build/pilot_gap.py", "tools/e39-build/pilot.jsonl", "experiments/39-rattle-check-energy/files.json"],
+                "results/reports/pilot-gap-39-check-energy.txt",
             ),
         ]
         for argv, expected_rel in cases:

@@ -1,0 +1,142 @@
+{
+  "run_id": "20261224-144019-39-rattle-check-energy",
+  "experiment": "39-rattle-check-energy",
+  "experiment_hash": "d639ee13fae97185",
+  "spec": {
+    "name": "E39: what predicts the energy of checking a Rattle proof",
+    "question": "Is the package energy of checking a Rattle proof file predicted better by the checker's own steps than by the size of the file, and does CPU time already predict it?",
+    "decision_rule": "Pre-registered in NOTEBOOK.md (2026-12-24 E39): E39-validity, E39-steps-beat-size, E39-cpu-time-enough",
+    "command": [
+      "python3",
+      "-B",
+      "run.py"
+    ],
+    "repeats": 1,
+    "timeout_seconds": 6000,
+    "cooldown_seconds": 0,
+    "params": {
+      "rule": "NOTEBOOK:2026-12-24-E39",
+      "gap_bar_points": 10,
+      "cpu_bar_percent": 5,
+      "seed": 3901,
+      "antt": "antt.xz",
+      "antt_sha256": "aae50dad94e8a0fe49c902c13e2b0bb5cb01aac24464e100e5459c917ae664e4",
+      "blocks": 2,
+      "window_s": 5.0,
+      "settle_s": 0.2,
+      "quiet_s": 30,
+      "idle_every": 15,
+      "cpu": 2,
+      "housekeeping_cpu": 0,
+      "perf": true,
+      "max_files": 0
+    }
+  },
+  "params": {
+    "rule": "NOTEBOOK:2026-12-24-E39",
+    "gap_bar_points": 10,
+    "cpu_bar_percent": 5,
+    "seed": 3901,
+    "antt": "antt.xz",
+    "antt_sha256": "aae50dad94e8a0fe49c902c13e2b0bb5cb01aac24464e100e5459c917ae664e4",
+    "blocks": 2,
+    "window_s": 5.0,
+    "settle_s": 0.2,
+    "quiet_s": 30,
+    "idle_every": 15,
+    "cpu": 2,
+    "housekeeping_cpu": 0,
+    "perf": true,
+    "max_files": 0
+  },
+  "started": "2026-12-24T14:40:19+00:00",
+  "repeats": [
+    {
+      "repeat": 1,
+      "returncode": 0,
+      "started": "2026-12-24T14:40:19+00:00",
+      "wall_s": 3420.696303208,
+      "rapl_j": {
+        "intel-rapl:0:package-0": 75228.503215,
+        "intel-rapl:0:0:core": 55465.176307
+      },
+      "temp_c_end": 33.0
+    }
+  ],
+  "system": {
+    "collected": "2026-12-24T14:40:19+00:00",
+    "hostname": "wattch-testbed",
+    "boot_id": "cf4e4016-1131-4d6a-af91-82d9c4128d89",
+    "kernel": "7.0.0-44-generic",
+    "cmdline": "BOOT_IMAGE=/boot/vmlinuz root=LABEL=wattch-root ro rootwait quiet console=ttyS0,115200 console=tty0",
+    "cpu_model": "11th Gen Intel(R) Core(TM) i7-11700F @ 2.50GHz",
+    "microcode": "0x65",
+    "nproc": 16,
+    "mem_total_kb": 32722860,
+    "cpufreq": {
+      "driver": "intel_pstate",
+      "governor": "powersave",
+      "epp": "balance_performance",
+      "min_khz": "800000",
+      "max_khz": "4800000",
+      "base_khz": "2500000",
+      "governors": [
+        "powersave"
+      ],
+      "epps": [
+        "balance_performance"
+      ],
+      "min_khz_all": [
+        "800000"
+      ],
+      "max_khz_all": [
+        "4800000",
+        "4900000"
+      ],
+      "n_cpus_checked": 16,
+      "per_cpu_mismatch": true
+    },
+    "intel_pstate": {
+      "status": "active",
+      "no_turbo": "0",
+      "hwp_dynamic_boost": "0",
+      "min_perf_pct": "16",
+      "max_perf_pct": "100"
+    },
+    "amd_pstate_status": null,
+    "sched_ext_state": "disabled",
+    "cpuidle": {
+      "driver": "intel_idle",
+      "states": [
+        "POLL",
+        "C1_ACPI",
+        "C2_ACPI",
+        "C3_ACPI"
+      ]
+    },
+    "smt": "1",
+    "rapl": {
+      "intel-rapl:0:package-0": {
+        "name": "package-0",
+        "max_energy_range_uj": 262143328850
+      },
+      "intel-rapl:0:0:core": {
+        "name": "core",
+        "max_energy_range_uj": 262143328850
+      }
+    },
+    "perf_power_pmu": false,
+    "board": {
+      "board_vendor": "ASUSTeK COMPUTER INC.",
+      "board_name": "PRIME H510M-K R2.0",
+      "bios_vendor": "American Megatrends Inc.",
+      "bios_version": "3006",
+      "bios_date": "03/23/2026"
+    },
+    "temp_c": 42.0,
+    "network": [
+      "<redacted-lan-ip>"
+    ]
+  },
+  "finished": "2026-12-24T15:37:21+00:00"
+}
