@@ -165,10 +165,16 @@ def analyse(run, lines):
         rc = [r for r in per_file(trials, files, core) if r["J"] > 0]
         ec = {n: loo_errors(rc, PREDICTORS[n], "J") for n in ("size", "steps")}
         say("   core domain instead of package: size - steps = %.1f points, CI95 [%.1f, %.1f]" % tuple(100 * v for v in gap_ci(ec["size"], ec["steps"], N_BOOT, SEED)))
+    # Performance counters are optional and independently available per file.
+    diagnostics = []
     if all("cycles" in r for r in rows):
-        say("   GHz p10/p50/p90 " + " / ".join(f"{q:.2f}" for q in quantiles([r["cycles"] / r["cpu_s"] / 1e9 for r in rows]))
-            + "; instructions per cycle " + " / ".join(f"{q:.2f}" for q in quantiles([r["instructions"] / r["cycles"] for r in rows]))
-            + "; cache misses per 1000 instructions " + " / ".join(f"{q:.2f}" for q in quantiles([1000 * r["cache_misses"] / r["instructions"] for r in rows])))
+        diagnostics.append("GHz p10/p50/p90 " + " / ".join(f"{q:.2f}" for q in quantiles([r["cycles"] / r["cpu_s"] / 1e9 for r in rows])))
+    if all("instructions" in r and r.get("cycles", 0) > 0 for r in rows):
+        diagnostics.append("instructions per cycle " + " / ".join(f"{q:.2f}" for q in quantiles([r["instructions"] / r["cycles"] for r in rows])))
+    if all("cache_misses" in r and r.get("instructions", 0) > 0 for r in rows):
+        diagnostics.append("cache misses per 1000 instructions " + " / ".join(f"{q:.2f}" for q in quantiles([1000 * r["cache_misses"] / r["instructions"] for r in rows])))
+    if diagnostics:
+        say("   " + "; ".join(diagnostics))
     coef = solve([PREDICTORS["size, E and K"](r) for r in rows], [math.log(r["J"]) for r in rows])
     say("   exponents of the combined power law: size %.2f, E %.2f, K %.2f" % tuple(coef[1:]))
     return {"valid": valid, "lo": lo, "hi": hi, "gap": gap, "cpu": median(cpu), "rows": rows}
