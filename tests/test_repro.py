@@ -5,6 +5,7 @@ import json
 import re
 import subprocess
 import sys
+import tempfile
 import unittest
 from pathlib import Path
 
@@ -99,6 +100,32 @@ class ReproducibilityTests(unittest.TestCase):
         for argv, expected_rel in cases:
             out = subprocess.run([sys.executable, "-B"] + argv, cwd=ROOT, capture_output=True, text=True, check=True).stdout
             self.assertEqual(out, (ROOT / expected_rel).read_text())
+
+    def test_e39_reports_with_partial_perf_counters(self):
+        run1 = ROOT / "results/20261224-144019-39-rattle-check-energy"
+        run2 = ROOT / "results/20261224-153822-39-rattle-check-energy"
+        original = (ROOT / "results/reports/analysis-39-check-energy.txt").read_text()
+        for missing, omitted in (("cycles", ("GHz p10/p50/p90", "instructions per cycle")),
+                                 ("instructions", ("instructions per cycle", "cache misses per 1000 instructions")),
+                                 ("cache_misses", ("cache misses per 1000 instructions",))):
+            with self.subTest(missing=missing), tempfile.TemporaryDirectory() as tmp:
+                # Simulate one otherwise valid measured window with an unavailable counter.
+                rdir = Path(tmp) / run1.name / "r001"
+                rdir.mkdir(parents=True)
+                (rdir / "summary.json").write_bytes((run1 / "r001/summary.json").read_bytes())
+                trials = [json.loads(line) for line in (run1 / "r001/trials.jsonl").read_text().splitlines()]
+                trial = next(t for t in trials if t["arm"] != "I" and t["valid"] and t.get(missing) is not None)
+                del trial[missing]
+                (rdir / "trials.jsonl").write_text("\n".join(json.dumps(t) for t in trials) + "\n")
+                proc = subprocess.run([sys.executable, "-B", "scripts/analyze_e39.py", str(rdir.parent), str(run2)],
+                                      cwd=ROOT, capture_output=True, text=True)
+                self.assertEqual(proc.returncode, 0, proc.stderr)
+                # All energy results, verdicts and the other run's counters stay identical.
+                lines = original.splitlines(keepends=True)
+                i = next(i for i, line in enumerate(lines) if line.startswith("   GHz "))
+                lines[i] = "   " + "; ".join(part for part in lines[i].strip().split("; ")
+                                     if not any(part.startswith(label) for label in omitted)) + "\n"
+                self.assertEqual(proc.stdout, "".join(lines))
 
     def test_no_private_lan_ip_or_local_user_paths(self):
         pat = re.compile(r"(?:192\.168\.\d+\.\d+|/Users/[A-Za-z0-9._-]+)")
