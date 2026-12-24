@@ -1,0 +1,4 @@
+all usable mac_ek_ms        n=321 median held-out error % size 40.2  steps 17.4  E and K 14.3  size, E and K 12.1  | size - steps 22.8 points, CI95 [15.8, 28.9]
+all usable container_cpu_ms n=321 median held-out error % size 23.2  steps 17.8  E and K 17.6  size, E and K 10.9  | size - steps 5.4 points, CI95 [1.5, 9.7]
+drawn      mac_ek_ms        n=150 median held-out error % size 33.6  steps 17.6  E and K 15.0  size, E and K 11.4  | size - steps 16.0 points, CI95 [11.3, 25.7]
+drawn      container_cpu_ms n=150 median held-out error % size 23.8  steps 20.9  E and K 18.5  size, E and K 10.8  | size - steps 2.9 points, CI95 [-1.5, 9.8]

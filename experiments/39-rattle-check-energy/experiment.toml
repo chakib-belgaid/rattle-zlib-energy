@@ -1,0 +1,26 @@
+# 39-rattle-check-energy: package joules per check of 150 AnTT proof files (N versus 2N copies in one process), against
+# file size, the checker's own step counts and CPU time.
+name = "E39: what predicts the energy of checking a Rattle proof"
+question = "Is the package energy of checking a Rattle proof file predicted better by the checker's own steps than by the size of the file, and does CPU time already predict it?"
+decision_rule = "Pre-registered in NOTEBOOK.md (2026-12-24 E39): E39-validity, E39-steps-beat-size, E39-cpu-time-enough"
+command = ["python3", "-B", "run.py"]
+repeats = 1
+timeout_seconds = 6000
+cooldown_seconds = 0
+
+[params]
+rule = "NOTEBOOK:2026-12-24-E39"
+gap_bar_points = 10
+cpu_bar_percent = 5
+seed = 3901
+antt = "antt.xz"
+antt_sha256 = "aae50dad94e8a0fe49c902c13e2b0bb5cb01aac24464e100e5459c917ae664e4"
+blocks = 2
+window_s = 5.0
+settle_s = 0.2
+quiet_s = 30
+idle_every = 15
+cpu = 2
+housekeeping_cpu = 0
+perf = true
+max_files = 0

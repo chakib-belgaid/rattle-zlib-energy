@@ -1,0 +1,10 @@
+run 1: 149 files; held-out error, median %: size 24.7, steps 21.3, E and K 18.7, size, E and K 10.5
+   size - steps = 3.4 points, CI95 [-3.2, 10.4]
+   J per CPU second: median 34.51, min 33.24, max 37.49
+   excluded: RattleSep.Statements.Effects block 0 arm A exit 0, 2488 declarations admitted (54 per copy, n 20); ''
+   excluded: RattleSep.Statements.Effects block 0 arm B exit 3, 3514 declarations admitted (54 per copy, n 20); 'm, checked with native code enabled\nsep/antt-project.json: 1 library checked together: 110 module(s), 1 with errors (1 stopped before the end, so the counts may fall short), 3514 declaration(s) admitted, 0 not, in 2.72 s'
+run 2: 150 files; held-out error, median %: size 23.9, steps 20.9, E and K 18.6, size, E and K 10.4
+   size - steps = 3.1 points, CI95 [-1.3, 8.9]
+   J per CPU second: median 34.34, min 33.07, max 36.90
+post hoc: CPU time x constant of run 1 against the joules of run 2: median 1.10 %, p90 3.10 %, max 6.79 % (149 files)
+post hoc: CPU time x constant of run 2 against the joules of run 1: median 1.10 %, p90 3.19 %, max 8.18 % (149 files)

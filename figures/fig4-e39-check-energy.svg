@@ -1,0 +1,516 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600" width="1200" height="600" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" role="img" aria-label="Joules per proof check against proof size, checker steps and CPU time">
+<rect width="1200" height="600" fill="#ffffff"/>
+<text x="24.0" y="40.0" font-size="22" fill="#191919" text-anchor="start" font-weight="600">CPU time predicts the energy of checking a proof. Size and step count are only rough guides.</text>
+<text x="24.0" y="66.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400">One dot per Rattle proof file (149 files, mean of two runs, one core of an i7-11700F, energy above idle). Dashed line: best fit.</text>
+<text x="24.0" y="86.0" font-size="14" fill="#666666" text-anchor="start" font-weight="400">Typical miss: median error when predicting a file that was left out of the fit, in each of the two runs.</text>
+<text x="24.0" y="176.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">Joules per check</text>
+<line x1="78" x2="418" y1="465.2" y2="465.2" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="469.7" font-size="13" fill="#666666" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0.2</text>
+<line x1="78" x2="418" y1="391.0" y2="391.0" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="395.5" font-size="13" fill="#666666" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">0.5</text>
+<line x1="78" x2="418" y1="334.9" y2="334.9" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="339.4" font-size="13" fill="#666666" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">1</text>
+<line x1="78" x2="418" y1="278.9" y2="278.9" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="283.4" font-size="13" fill="#666666" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">2</text>
+<line x1="78" x2="418" y1="204.7" y2="204.7" stroke="#e7e7e7" stroke-width="1"/>
+<text x="68.0" y="209.2" font-size="13" fill="#666666" text-anchor="end" font-weight="400" style="font-variant-numeric:tabular-nums">5</text>
+<line x1="78" x2="418" y1="500" y2="500" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="96.8" x2="96.8" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="96.8" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">1K</text>
+<line x1="189.5" x2="189.5" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="189.5" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">3K</text>
+<line x1="291.1" x2="291.1" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="291.1" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">10K</text>
+<line x1="383.8" x2="383.8" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="383.8" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">30K</text>
+<text x="248.0" y="544.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">Characters of proof code</text>
+<text x="78.0" y="130.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Proof size</text>
+<text x="78.0" y="152.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400">Typical miss 24–25%</text>
+<circle cx="238.3" cy="372.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Atom: 0.63 J</title></circle>
+<circle cx="221.0" cy="465.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Formula.Carrying: 0.20 J</title></circle>
+<circle cx="268.6" cy="371.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Marking: 0.64 J</title></circle>
+<circle cx="212.6" cy="453.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Place.Pin: 0.23 J</title></circle>
+<circle cx="165.4" cy="482.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Shift: 0.16 J</title></circle>
+<circle cx="269.1" cy="373.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Stored.Setting: 0.62 J</title></circle>
+<circle cx="241.2" cy="383.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Stored.World: 0.55 J</title></circle>
+<circle cx="326.8" cy="282.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Books: 1.91 J</title></circle>
+<circle cx="149.6" cy="434.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Count: 0.29 J</title></circle>
+<circle cx="229.1" cy="415.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Excuses: 0.37 J</title></circle>
+<circle cx="378.9" cy="237.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Fair: 3.32 J</title></circle>
+<circle cx="330.7" cy="292.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Limits: 1.69 J</title></circle>
+<circle cx="282.7" cy="348.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Machine: 0.85 J</title></circle>
+<circle cx="276.9" cy="293.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Plans: 1.66 J</title></circle>
+<circle cx="381.3" cy="231.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Pool: 3.60 J</title></circle>
+<circle cx="199.9" cy="437.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Runs: 0.28 J</title></circle>
+<circle cx="257.4" cy="335.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Settled: 0.99 J</title></circle>
+<circle cx="360.5" cy="261.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Thread: 2.48 J</title></circle>
+<circle cx="311.4" cy="318.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Watching: 1.22 J</title></circle>
+<circle cx="270.3" cy="384.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Conclusion: 0.55 J</title></circle>
+<circle cx="253.5" cy="361.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Memory: 0.72 J</title></circle>
+<circle cx="308.5" cy="334.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Allocation: 1.00 J</title></circle>
+<circle cx="302.6" cy="323.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Atomics: 1.15 J</title></circle>
+<circle cx="277.6" cy="335.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Ledger.Joining: 0.99 J</title></circle>
+<circle cx="291.4" cy="338.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Ledger.Settling: 0.96 J</title></circle>
+<circle cx="334.5" cy="311.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Messages: 1.34 J</title></circle>
+<circle cx="223.1" cy="414.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Provenance: 0.37 J</title></circle>
+<circle cx="187.2" cy="444.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Reports: 0.26 J</title></circle>
+<circle cx="298.9" cy="330.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.SeqCst: 1.06 J</title></circle>
+<circle cx="339.6" cy="311.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.SystemCalls: 1.34 J</title></circle>
+<circle cx="227.1" cy="432.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.ThreadLocals: 0.30 J</title></circle>
+<circle cx="256.3" cy="351.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Alignments: 0.82 J</title></circle>
+<circle cx="270.0" cy="368.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Arrays: 0.66 J</title></circle>
+<circle cx="272.9" cy="302.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.BareTags: 1.50 J</title></circle>
+<circle cx="387.3" cy="245.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Fields: 3.00 J</title></circle>
+<circle cx="321.4" cy="306.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Laws: 1.42 J</title></circle>
+<circle cx="329.7" cy="316.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Niches: 1.26 J</title></circle>
+<circle cx="325.6" cy="293.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Offsets: 1.68 J</title></circle>
+<circle cx="280.4" cy="337.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Padding: 0.97 J</title></circle>
+<circle cx="345.4" cy="205.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Restricted: 4.97 J</title></circle>
+<circle cx="301.9" cy="311.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Runs: 1.34 J</title></circle>
+<circle cx="306.9" cy="341.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Shapes: 0.92 J</title></circle>
+<circle cx="241.4" cy="395.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Structs: 0.47 J</title></circle>
+<circle cx="378.2" cy="244.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Variants: 3.05 J</title></circle>
+<circle cx="319.4" cy="305.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Claim: 1.44 J</title></circle>
+<circle cx="321.0" cy="325.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.FairRuns: 1.13 J</title></circle>
+<circle cx="259.1" cy="389.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Fold: 0.51 J</title></circle>
+<circle cx="179.7" cy="348.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Bits: 0.84 J</title></circle>
+<circle cx="181.2" cy="381.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Class: 0.57 J</title></circle>
+<circle cx="92.3" cy="389.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Compare: 0.51 J</title></circle>
+<circle cx="274.6" cy="290.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Fields: 1.74 J</title></circle>
+<circle cx="241.5" cy="259.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Fits: 2.55 J</title></circle>
+<circle cx="176.5" cy="419.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Kept: 0.35 J</title></circle>
+<circle cx="122.8" cy="399.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Monotone: 0.45 J</title></circle>
+<circle cx="247.1" cy="250.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Nan: 2.84 J</title></circle>
+<circle cx="179.1" cy="373.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Numbers: 0.62 J</title></circle>
+<circle cx="103.9" cy="450.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Signs: 0.24 J</title></circle>
+<circle cx="347.0" cy="266.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.MainThread: 2.32 J</title></circle>
+<circle cx="357.3" cy="252.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.OrdinarySteps: 2.76 J</title></circle>
+<circle cx="357.6" cy="282.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Predicates: 1.92 J</title></circle>
+<circle cx="322.6" cy="313.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Requests: 1.30 J</title></circle>
+<circle cx="197.7" cy="434.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Solution: 0.29 J</title></circle>
+<circle cx="214.0" cy="392.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Units: 0.49 J</title></circle>
+<circle cx="237.6" cy="356.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Waking: 0.77 J</title></circle>
+<circle cx="184.3" cy="453.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Script: 0.23 J</title></circle>
+<circle cx="316.5" cy="281.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Accessing: 1.94 J</title></circle>
+<circle cx="309.9" cy="316.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Bytes: 1.26 J</title></circle>
+<circle cx="340.2" cy="300.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Calls: 1.54 J</title></circle>
+<circle cx="344.7" cy="279.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Finding: 1.98 J</title></circle>
+<circle cx="222.4" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Halves: 0.60 J</title></circle>
+<circle cx="338.4" cy="303.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Initial: 1.49 J</title></circle>
+<circle cx="284.3" cy="328.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Log: 1.08 J</title></circle>
+<circle cx="161.3" cy="442.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Messages: 0.26 J</title></circle>
+<circle cx="202.7" cy="387.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Setbacks: 0.52 J</title></circle>
+<circle cx="339.1" cy="283.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Sleep: 1.89 J</title></circle>
+<circle cx="331.6" cy="301.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Steps: 1.51 J</title></circle>
+<circle cx="323.5" cy="330.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Threads: 1.06 J</title></circle>
+<circle cx="273.3" cy="348.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Values: 0.84 J</title></circle>
+<circle cx="293.8" cy="337.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Wait: 0.96 J</title></circle>
+<circle cx="375.0" cy="244.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Accesses: 3.05 J</title></circle>
+<circle cx="307.6" cy="304.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Aligned: 1.46 J</title></circle>
+<circle cx="309.3" cy="320.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Control: 1.20 J</title></circle>
+<circle cx="223.3" cy="412.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Copies: 0.38 J</title></circle>
+<circle cx="372.7" cy="244.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Expressions: 3.06 J</title></circle>
+<circle cx="312.2" cy="353.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Known: 0.79 J</title></circle>
+<circle cx="316.6" cy="351.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.LaneAccesses: 0.81 J</title></circle>
+<circle cx="184.1" cy="441.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Loops: 0.27 J</title></circle>
+<circle cx="202.8" cy="430.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Offsets: 0.31 J</title></circle>
+<circle cx="364.9" cy="279.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Pointers: 2.00 J</title></circle>
+<circle cx="244.0" cy="412.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Restricted: 0.38 J</title></circle>
+<circle cx="240.7" cy="384.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Scalars: 0.54 J</title></circle>
+<circle cx="300.4" cy="296.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Scopes: 1.62 J</title></circle>
+<circle cx="380.9" cy="209.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Steps: 4.70 J</title></circle>
+<circle cx="324.6" cy="322.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Symbolic: 1.17 J</title></circle>
+<circle cx="284.3" cy="376.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Unaligned: 0.60 J</title></circle>
+<circle cx="266.9" cy="365.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Waiting: 0.69 J</title></circle>
+<circle cx="281.0" cy="329.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Wide: 1.08 J</title></circle>
+<circle cx="138.4" cy="467.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Measure: 0.19 J</title></circle>
+<circle cx="274.5" cy="375.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Memory: 0.61 J</title></circle>
+<circle cx="199.2" cy="421.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Milestones: 0.34 J</title></circle>
+<circle cx="227.4" cy="428.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.State.Blocks: 0.31 J</title></circle>
+<circle cx="208.0" cy="449.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.State.Messages: 0.24 J</title></circle>
+<circle cx="191.5" cy="426.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.ByHand: 0.32 J</title></circle>
+<circle cx="368.6" cy="284.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Cells: 1.86 J</title></circle>
+<circle cx="372.8" cy="283.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Entry: 1.89 J</title></circle>
+<circle cx="378.4" cy="268.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Givens: 2.28 J</title></circle>
+<circle cx="235.8" cy="416.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holder: 0.36 J</title></circle>
+<circle cx="309.8" cy="306.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Arrays: 1.41 J</title></circle>
+<circle cx="328.6" cy="269.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Data: 2.26 J</title></circle>
+<circle cx="322.2" cy="268.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Elements: 2.26 J</title></circle>
+<circle cx="247.5" cy="347.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Local: 0.85 J</title></circle>
+<circle cx="297.3" cy="318.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Mending: 1.22 J</title></circle>
+<circle cx="320.4" cy="279.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Objects: 1.98 J</title></circle>
+<circle cx="272.3" cy="363.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Pair: 0.70 J</title></circle>
+<circle cx="320.5" cy="309.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Part: 1.38 J</title></circle>
+<circle cx="324.6" cy="272.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Shell: 2.18 J</title></circle>
+<circle cx="277.4" cy="274.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Copying: 2.11 J</title></circle>
+<circle cx="241.0" cy="401.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Markers: 0.44 J</title></circle>
+<circle cx="220.3" cy="439.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Stages: 0.28 J</title></circle>
+<circle cx="259.1" cy="379.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Lengthening: 0.58 J</title></circle>
+<circle cx="287.8" cy="339.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Loans: 0.94 J</title></circle>
+<circle cx="239.1" cy="389.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Citations: 0.51 J</title></circle>
+<circle cx="302.4" cy="313.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Constants: 1.31 J</title></circle>
+<circle cx="343.6" cy="247.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Holder: 2.95 J</title></circle>
+<circle cx="333.6" cy="329.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Inherited: 1.08 J</title></circle>
+<circle cx="321.3" cy="282.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Integers: 1.90 J</title></circle>
+<circle cx="327.3" cy="280.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Lanes: 1.95 J</title></circle>
+<circle cx="373.1" cy="282.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Loans: 1.92 J</title></circle>
+<circle cx="253.7" cy="356.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Reserves: 0.77 J</title></circle>
+<circle cx="398.6" cy="235.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Scalars: 3.42 J</title></circle>
+<circle cx="354.2" cy="275.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Ranges: 2.08 J</title></circle>
+<circle cx="339.7" cy="265.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Accesses: 2.37 J</title></circle>
+<circle cx="387.4" cy="254.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Calls.Changes: 2.71 J</title></circle>
+<circle cx="312.8" cy="251.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Control: 2.82 J</title></circle>
+<circle cx="304.9" cy="331.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Goals: 1.04 J</title></circle>
+<circle cx="325.8" cy="286.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Lending.LentObjects: 1.82 J</title></circle>
+<circle cx="260.6" cy="364.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Lifetimes: 0.69 J</title></circle>
+<circle cx="298.8" cy="333.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Locals: 1.01 J</title></circle>
+<circle cx="272.4" cy="320.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Openings: 1.20 J</title></circle>
+<circle cx="267.8" cy="327.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Sealing: 1.10 J</title></circle>
+<circle cx="356.8" cy="256.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Slices: 2.62 J</title></circle>
+<circle cx="334.2" cy="284.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Switches: 1.86 J</title></circle>
+<circle cx="270.3" cy="298.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Variables: 1.57 J</title></circle>
+<circle cx="211.4" cy="433.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.VariantFacts: 0.29 J</title></circle>
+<circle cx="309.7" cy="305.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Vectors.Arrays: 1.45 J</title></circle>
+<circle cx="359.0" cy="295.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Scalars: 1.64 J</title></circle>
+<circle cx="210.1" cy="426.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Shape: 0.32 J</title></circle>
+<circle cx="241.0" cy="420.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Shapes: 0.35 J</title></circle>
+<circle cx="305.7" cy="288.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Values: 1.78 J</title></circle>
+<line x1="92.3" y1="499.6" x2="398.6" y2="237.3" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="454" x2="794" y1="465.2" y2="465.2" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="454" x2="794" y1="391.0" y2="391.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="454" x2="794" y1="334.9" y2="334.9" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="454" x2="794" y1="278.9" y2="278.9" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="454" x2="794" y1="204.7" y2="204.7" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="454" x2="794" y1="500" y2="500" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="454.0" x2="454.0" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="454.0" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">1K</text>
+<line x1="564.4" x2="564.4" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="564.4" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">10K</text>
+<line x1="674.8" x2="674.8" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="674.8" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">100K</text>
+<line x1="785.3" x2="785.3" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="785.3" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">1M</text>
+<text x="624.0" y="544.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">Elaboration + kernel steps</text>
+<text x="454.0" y="130.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">Checker steps</text>
+<text x="454.0" y="152.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400">Typical miss 21%</text>
+<circle cx="550.7" cy="372.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Atom: 0.63 J</title></circle>
+<circle cx="529.7" cy="465.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Formula.Carrying: 0.20 J</title></circle>
+<circle cx="569.1" cy="371.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Marking: 0.64 J</title></circle>
+<circle cx="510.8" cy="453.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Place.Pin: 0.23 J</title></circle>
+<circle cx="511.9" cy="482.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Shift: 0.16 J</title></circle>
+<circle cx="548.7" cy="373.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Stored.Setting: 0.62 J</title></circle>
+<circle cx="563.6" cy="383.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Stored.World: 0.55 J</title></circle>
+<circle cx="662.3" cy="282.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Books: 1.91 J</title></circle>
+<circle cx="562.1" cy="434.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Count: 0.29 J</title></circle>
+<circle cx="562.0" cy="415.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Excuses: 0.37 J</title></circle>
+<circle cx="681.8" cy="237.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Fair: 3.32 J</title></circle>
+<circle cx="644.8" cy="292.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Limits: 1.69 J</title></circle>
+<circle cx="610.0" cy="348.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Machine: 0.85 J</title></circle>
+<circle cx="666.3" cy="293.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Plans: 1.66 J</title></circle>
+<circle cx="687.0" cy="231.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Pool: 3.60 J</title></circle>
+<circle cx="540.1" cy="437.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Runs: 0.28 J</title></circle>
+<circle cx="623.4" cy="335.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Settled: 0.99 J</title></circle>
+<circle cx="666.3" cy="261.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Thread: 2.48 J</title></circle>
+<circle cx="636.8" cy="318.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Watching: 1.22 J</title></circle>
+<circle cx="582.0" cy="384.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Conclusion: 0.55 J</title></circle>
+<circle cx="612.9" cy="361.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Memory: 0.72 J</title></circle>
+<circle cx="628.1" cy="334.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Allocation: 1.00 J</title></circle>
+<circle cx="637.6" cy="323.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Atomics: 1.15 J</title></circle>
+<circle cx="635.0" cy="335.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Ledger.Joining: 0.99 J</title></circle>
+<circle cx="630.4" cy="338.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Ledger.Settling: 0.96 J</title></circle>
+<circle cx="626.8" cy="311.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Messages: 1.34 J</title></circle>
+<circle cx="569.5" cy="414.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Provenance: 0.37 J</title></circle>
+<circle cx="555.0" cy="444.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Reports: 0.26 J</title></circle>
+<circle cx="633.9" cy="330.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.SeqCst: 1.06 J</title></circle>
+<circle cx="627.4" cy="311.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.SystemCalls: 1.34 J</title></circle>
+<circle cx="536.8" cy="432.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.ThreadLocals: 0.30 J</title></circle>
+<circle cx="610.5" cy="351.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Alignments: 0.82 J</title></circle>
+<circle cx="588.5" cy="368.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Arrays: 0.66 J</title></circle>
+<circle cx="719.3" cy="302.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.BareTags: 1.50 J</title></circle>
+<circle cx="673.7" cy="245.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Fields: 3.00 J</title></circle>
+<circle cx="637.2" cy="306.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Laws: 1.42 J</title></circle>
+<circle cx="623.5" cy="316.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Niches: 1.26 J</title></circle>
+<circle cx="641.9" cy="293.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Offsets: 1.68 J</title></circle>
+<circle cx="618.3" cy="337.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Padding: 0.97 J</title></circle>
+<circle cx="724.2" cy="205.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Restricted: 4.97 J</title></circle>
+<circle cx="625.7" cy="311.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Runs: 1.34 J</title></circle>
+<circle cx="609.9" cy="341.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Shapes: 0.92 J</title></circle>
+<circle cx="583.0" cy="395.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Structs: 0.47 J</title></circle>
+<circle cx="676.7" cy="244.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Variants: 3.05 J</title></circle>
+<circle cx="644.1" cy="305.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Claim: 1.44 J</title></circle>
+<circle cx="612.4" cy="325.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.FairRuns: 1.13 J</title></circle>
+<circle cx="577.9" cy="389.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Fold: 0.51 J</title></circle>
+<circle cx="635.7" cy="348.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Bits: 0.84 J</title></circle>
+<circle cx="593.2" cy="381.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Class: 0.57 J</title></circle>
+<circle cx="608.6" cy="389.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Compare: 0.51 J</title></circle>
+<circle cx="662.9" cy="290.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Fields: 1.74 J</title></circle>
+<circle cx="679.1" cy="259.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Fits: 2.55 J</title></circle>
+<circle cx="574.6" cy="419.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Kept: 0.35 J</title></circle>
+<circle cx="601.8" cy="399.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Monotone: 0.45 J</title></circle>
+<circle cx="694.7" cy="250.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Nan: 2.84 J</title></circle>
+<circle cx="593.3" cy="373.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Numbers: 0.62 J</title></circle>
+<circle cx="552.7" cy="450.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Signs: 0.24 J</title></circle>
+<circle cx="661.0" cy="266.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.MainThread: 2.32 J</title></circle>
+<circle cx="686.0" cy="252.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.OrdinarySteps: 2.76 J</title></circle>
+<circle cx="647.5" cy="282.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Predicates: 1.92 J</title></circle>
+<circle cx="655.4" cy="313.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Requests: 1.30 J</title></circle>
+<circle cx="575.2" cy="434.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Solution: 0.29 J</title></circle>
+<circle cx="575.5" cy="392.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Units: 0.49 J</title></circle>
+<circle cx="606.5" cy="356.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Waking: 0.77 J</title></circle>
+<circle cx="532.9" cy="453.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Script: 0.23 J</title></circle>
+<circle cx="665.2" cy="281.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Accessing: 1.94 J</title></circle>
+<circle cx="635.8" cy="316.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Bytes: 1.26 J</title></circle>
+<circle cx="637.0" cy="300.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Calls: 1.54 J</title></circle>
+<circle cx="656.4" cy="279.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Finding: 1.98 J</title></circle>
+<circle cx="597.7" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Halves: 0.60 J</title></circle>
+<circle cx="644.3" cy="303.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Initial: 1.49 J</title></circle>
+<circle cx="628.3" cy="328.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Log: 1.08 J</title></circle>
+<circle cx="546.3" cy="442.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Messages: 0.26 J</title></circle>
+<circle cx="598.7" cy="387.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Setbacks: 0.52 J</title></circle>
+<circle cx="654.7" cy="283.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Sleep: 1.89 J</title></circle>
+<circle cx="651.3" cy="301.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Steps: 1.51 J</title></circle>
+<circle cx="641.3" cy="330.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Threads: 1.06 J</title></circle>
+<circle cx="614.7" cy="348.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Values: 0.84 J</title></circle>
+<circle cx="619.5" cy="337.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Wait: 0.96 J</title></circle>
+<circle cx="738.7" cy="244.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Accesses: 3.05 J</title></circle>
+<circle cx="639.4" cy="304.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Aligned: 1.46 J</title></circle>
+<circle cx="617.3" cy="320.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Control: 1.20 J</title></circle>
+<circle cx="569.9" cy="412.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Copies: 0.38 J</title></circle>
+<circle cx="681.5" cy="244.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Expressions: 3.06 J</title></circle>
+<circle cx="598.5" cy="353.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Known: 0.79 J</title></circle>
+<circle cx="598.8" cy="351.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.LaneAccesses: 0.81 J</title></circle>
+<circle cx="565.5" cy="441.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Loops: 0.27 J</title></circle>
+<circle cx="548.6" cy="430.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Offsets: 0.31 J</title></circle>
+<circle cx="694.3" cy="279.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Pointers: 2.00 J</title></circle>
+<circle cx="623.0" cy="412.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Restricted: 0.38 J</title></circle>
+<circle cx="571.8" cy="384.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Scalars: 0.54 J</title></circle>
+<circle cx="722.2" cy="296.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Scopes: 1.62 J</title></circle>
+<circle cx="777.7" cy="209.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Steps: 4.70 J</title></circle>
+<circle cx="608.1" cy="322.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Symbolic: 1.17 J</title></circle>
+<circle cx="613.4" cy="376.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Unaligned: 0.60 J</title></circle>
+<circle cx="590.1" cy="365.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Waiting: 0.69 J</title></circle>
+<circle cx="639.9" cy="329.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Wide: 1.08 J</title></circle>
+<circle cx="470.0" cy="467.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Measure: 0.19 J</title></circle>
+<circle cx="543.2" cy="375.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Memory: 0.61 J</title></circle>
+<circle cx="521.3" cy="421.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Milestones: 0.34 J</title></circle>
+<circle cx="519.8" cy="428.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.State.Blocks: 0.31 J</title></circle>
+<circle cx="491.9" cy="449.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.State.Messages: 0.24 J</title></circle>
+<circle cx="584.6" cy="426.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.ByHand: 0.32 J</title></circle>
+<circle cx="642.2" cy="284.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Cells: 1.86 J</title></circle>
+<circle cx="638.4" cy="283.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Entry: 1.89 J</title></circle>
+<circle cx="643.3" cy="268.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Givens: 2.28 J</title></circle>
+<circle cx="517.4" cy="416.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holder: 0.36 J</title></circle>
+<circle cx="648.6" cy="306.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Arrays: 1.41 J</title></circle>
+<circle cx="679.7" cy="269.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Data: 2.26 J</title></circle>
+<circle cx="676.6" cy="268.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Elements: 2.26 J</title></circle>
+<circle cx="631.8" cy="347.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Local: 0.85 J</title></circle>
+<circle cx="652.9" cy="318.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Mending: 1.22 J</title></circle>
+<circle cx="683.8" cy="279.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Objects: 1.98 J</title></circle>
+<circle cx="611.4" cy="363.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Pair: 0.70 J</title></circle>
+<circle cx="650.9" cy="309.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Part: 1.38 J</title></circle>
+<circle cx="675.2" cy="272.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Shell: 2.18 J</title></circle>
+<circle cx="678.7" cy="274.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Copying: 2.11 J</title></circle>
+<circle cx="564.9" cy="401.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Markers: 0.44 J</title></circle>
+<circle cx="524.0" cy="439.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Stages: 0.28 J</title></circle>
+<circle cx="577.3" cy="379.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Lengthening: 0.58 J</title></circle>
+<circle cx="569.0" cy="339.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Loans: 0.94 J</title></circle>
+<circle cx="572.7" cy="389.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Citations: 0.51 J</title></circle>
+<circle cx="642.9" cy="313.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Constants: 1.31 J</title></circle>
+<circle cx="693.9" cy="247.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Holder: 2.95 J</title></circle>
+<circle cx="617.6" cy="329.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Inherited: 1.08 J</title></circle>
+<circle cx="662.0" cy="282.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Integers: 1.90 J</title></circle>
+<circle cx="657.8" cy="280.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Lanes: 1.95 J</title></circle>
+<circle cx="640.0" cy="282.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Loans: 1.92 J</title></circle>
+<circle cx="600.0" cy="356.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Reserves: 0.77 J</title></circle>
+<circle cx="684.9" cy="235.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Scalars: 3.42 J</title></circle>
+<circle cx="662.7" cy="275.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Ranges: 2.08 J</title></circle>
+<circle cx="701.0" cy="265.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Accesses: 2.37 J</title></circle>
+<circle cx="687.8" cy="254.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Calls.Changes: 2.71 J</title></circle>
+<circle cx="754.7" cy="251.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Control: 2.82 J</title></circle>
+<circle cx="637.9" cy="331.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Goals: 1.04 J</title></circle>
+<circle cx="675.8" cy="286.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Lending.LentObjects: 1.82 J</title></circle>
+<circle cx="615.2" cy="364.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Lifetimes: 0.69 J</title></circle>
+<circle cx="654.1" cy="333.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Locals: 1.01 J</title></circle>
+<circle cx="718.0" cy="320.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Openings: 1.20 J</title></circle>
+<circle cx="646.4" cy="327.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Sealing: 1.10 J</title></circle>
+<circle cx="705.6" cy="256.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Slices: 2.62 J</title></circle>
+<circle cx="681.3" cy="284.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Switches: 1.86 J</title></circle>
+<circle cx="725.7" cy="298.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Variables: 1.57 J</title></circle>
+<circle cx="543.7" cy="433.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.VariantFacts: 0.29 J</title></circle>
+<circle cx="650.9" cy="305.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Vectors.Arrays: 1.45 J</title></circle>
+<circle cx="633.2" cy="295.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Scalars: 1.64 J</title></circle>
+<circle cx="544.2" cy="426.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Shape: 0.32 J</title></circle>
+<circle cx="544.7" cy="420.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Shapes: 0.35 J</title></circle>
+<circle cx="667.6" cy="288.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Values: 1.78 J</title></circle>
+<line x1="470.0" y1="494.3" x2="765.2" y2="190.3" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<line x1="830" x2="1170" y1="465.2" y2="465.2" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="830" x2="1170" y1="391.0" y2="391.0" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="830" x2="1170" y1="334.9" y2="334.9" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="830" x2="1170" y1="278.9" y2="278.9" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="830" x2="1170" y1="204.7" y2="204.7" stroke="#e7e7e7" stroke-width="1"/>
+<line x1="830" x2="1170" y1="500" y2="500" stroke="#c2c2c2" stroke-width="1"/>
+<line x1="854.4" x2="854.4" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="854.4" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">5</text>
+<line x1="915.9" x2="915.9" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="915.9" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">10</text>
+<line x1="977.4" x2="977.4" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="977.4" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">20</text>
+<line x1="1058.8" x2="1058.8" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="1058.8" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">50</text>
+<line x1="1120.3" x2="1120.3" y1="500" y2="505" stroke="#c2c2c2" stroke-width="1"/>
+<text x="1120.3" y="521.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">100</text>
+<text x="1000.0" y="544.0" font-size="13" fill="#666666" text-anchor="middle" font-weight="400">Milliseconds of CPU time per check</text>
+<text x="830.0" y="130.0" font-size="17" fill="#191919" text-anchor="start" font-weight="600">CPU time</text>
+<text x="830.0" y="152.0" font-size="15" fill="#191919" text-anchor="start" font-weight="400">Typical miss 1.2%</text>
+<circle cx="964.1" cy="372.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Atom: 0.63 J</title></circle>
+<circle cx="863.5" cy="465.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Formula.Carrying: 0.20 J</title></circle>
+<circle cx="972.3" cy="371.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Marking: 0.64 J</title></circle>
+<circle cx="879.8" cy="453.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Place.Pin: 0.23 J</title></circle>
+<circle cx="848.7" cy="482.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Shift: 0.16 J</title></circle>
+<circle cx="969.9" cy="373.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Stored.Setting: 0.62 J</title></circle>
+<circle cx="955.9" cy="383.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleOwnership.Stored.World: 0.55 J</title></circle>
+<circle cx="1067.8" cy="282.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Books: 1.91 J</title></circle>
+<circle cx="900.7" cy="434.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Count: 0.29 J</title></circle>
+<circle cx="922.3" cy="415.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Excuses: 0.37 J</title></circle>
+<circle cx="1117.2" cy="237.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Fair: 3.32 J</title></circle>
+<circle cx="1055.1" cy="292.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Limits: 1.69 J</title></circle>
+<circle cx="993.7" cy="348.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Machine: 0.85 J</title></circle>
+<circle cx="1055.9" cy="293.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Plans: 1.66 J</title></circle>
+<circle cx="1123.9" cy="231.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Pool: 3.60 J</title></circle>
+<circle cx="899.5" cy="437.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Runs: 0.28 J</title></circle>
+<circle cx="1011.1" cy="335.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Settled: 0.99 J</title></circle>
+<circle cx="1091.7" cy="261.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Thread: 2.48 J</title></circle>
+<circle cx="1028.4" cy="318.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Adequate.Watching: 1.22 J</title></circle>
+<circle cx="957.4" cy="384.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Conclusion: 0.55 J</title></circle>
+<circle cx="980.5" cy="361.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Memory: 0.72 J</title></circle>
+<circle cx="1011.3" cy="334.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Allocation: 1.00 J</title></circle>
+<circle cx="1023.8" cy="323.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Atomics: 1.15 J</title></circle>
+<circle cx="1009.5" cy="335.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Ledger.Joining: 0.99 J</title></circle>
+<circle cx="1005.8" cy="338.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Ledger.Settling: 0.96 J</title></circle>
+<circle cx="1037.5" cy="311.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Messages: 1.34 J</title></circle>
+<circle cx="923.6" cy="414.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Provenance: 0.37 J</title></circle>
+<circle cx="889.0" cy="444.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.Reports: 0.26 J</title></circle>
+<circle cx="1016.0" cy="330.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.SeqCst: 1.06 J</title></circle>
+<circle cx="1035.2" cy="311.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.SystemCalls: 1.34 J</title></circle>
+<circle cx="903.0" cy="432.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Operations.ThreadLocals: 0.30 J</title></circle>
+<circle cx="991.9" cy="351.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Alignments: 0.82 J</title></circle>
+<circle cx="970.9" cy="368.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Arrays: 0.66 J</title></circle>
+<circle cx="1044.1" cy="302.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.BareTags: 1.50 J</title></circle>
+<circle cx="1106.7" cy="245.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Fields: 3.00 J</title></circle>
+<circle cx="1042.2" cy="306.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Laws: 1.42 J</title></circle>
+<circle cx="1031.0" cy="316.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Niches: 1.26 J</title></circle>
+<circle cx="1057.2" cy="293.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Offsets: 1.68 J</title></circle>
+<circle cx="1007.9" cy="337.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Padding: 0.97 J</title></circle>
+<circle cx="1151.3" cy="205.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Restricted: 4.97 J</title></circle>
+<circle cx="1037.9" cy="311.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Runs: 1.34 J</title></circle>
+<circle cx="1004.0" cy="341.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Shapes: 0.92 J</title></circle>
+<circle cx="945.1" cy="395.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Structs: 0.47 J</title></circle>
+<circle cx="1109.7" cy="244.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Places.Variants: 3.05 J</title></circle>
+<circle cx="1043.5" cy="305.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Claim: 1.44 J</title></circle>
+<circle cx="1022.9" cy="325.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.FairRuns: 1.13 J</title></circle>
+<circle cx="951.2" cy="389.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Fold: 0.51 J</title></circle>
+<circle cx="995.0" cy="348.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Bits: 0.84 J</title></circle>
+<circle cx="959.6" cy="381.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Class: 0.57 J</title></circle>
+<circle cx="950.0" cy="389.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Compare: 0.51 J</title></circle>
+<circle cx="1057.5" cy="290.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Fields: 1.74 J</title></circle>
+<circle cx="1090.5" cy="259.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Fits: 2.55 J</title></circle>
+<circle cx="918.6" cy="419.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Kept: 0.35 J</title></circle>
+<circle cx="938.1" cy="399.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Monotone: 0.45 J</title></circle>
+<circle cx="1099.3" cy="250.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Nan: 2.84 J</title></circle>
+<circle cx="969.7" cy="373.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Numbers: 0.62 J</title></circle>
+<circle cx="882.2" cy="450.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Ieee.Signs: 0.24 J</title></circle>
+<circle cx="1086.4" cy="266.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.MainThread: 2.32 J</title></circle>
+<circle cx="1100.7" cy="252.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.OrdinarySteps: 2.76 J</title></circle>
+<circle cx="1067.9" cy="282.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Predicates: 1.92 J</title></circle>
+<circle cx="1033.4" cy="313.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Requests: 1.30 J</title></circle>
+<circle cx="900.2" cy="434.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Solution: 0.29 J</title></circle>
+<circle cx="949.0" cy="392.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Units: 0.49 J</title></circle>
+<circle cx="988.6" cy="356.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Proofs.Waking: 0.77 J</title></circle>
+<circle cx="879.5" cy="453.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Script: 0.23 J</title></circle>
+<circle cx="1069.3" cy="281.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Accessing: 1.94 J</title></circle>
+<circle cx="1029.7" cy="316.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Bytes: 1.26 J</title></circle>
+<circle cx="1048.5" cy="300.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Calls: 1.54 J</title></circle>
+<circle cx="1070.9" cy="279.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Finding: 1.98 J</title></circle>
+<circle cx="966.1" cy="376.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Halves: 0.60 J</title></circle>
+<circle cx="1046.2" cy="303.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Initial: 1.49 J</title></circle>
+<circle cx="1017.8" cy="328.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Log: 1.08 J</title></circle>
+<circle cx="893.6" cy="442.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Messages: 0.26 J</title></circle>
+<circle cx="953.1" cy="387.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Setbacks: 0.52 J</title></circle>
+<circle cx="1065.6" cy="283.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Sleep: 1.89 J</title></circle>
+<circle cx="1049.1" cy="301.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Steps: 1.51 J</title></circle>
+<circle cx="1015.6" cy="330.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Threads: 1.06 J</title></circle>
+<circle cx="996.4" cy="348.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Values: 0.84 J</title></circle>
+<circle cx="1007.7" cy="337.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.State.Wait: 0.96 J</title></circle>
+<circle cx="1108.3" cy="244.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Accesses: 3.05 J</title></circle>
+<circle cx="1044.1" cy="304.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Aligned: 1.46 J</title></circle>
+<circle cx="1028.0" cy="320.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Control: 1.20 J</title></circle>
+<circle cx="925.0" cy="412.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Copies: 0.38 J</title></circle>
+<circle cx="1109.6" cy="244.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Expressions: 3.06 J</title></circle>
+<circle cx="991.3" cy="353.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Known: 0.79 J</title></circle>
+<circle cx="988.7" cy="351.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.LaneAccesses: 0.81 J</title></circle>
+<circle cx="893.6" cy="441.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Loops: 0.27 J</title></circle>
+<circle cx="907.8" cy="430.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Offsets: 0.31 J</title></circle>
+<circle cx="1070.7" cy="279.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Pointers: 2.00 J</title></circle>
+<circle cx="924.2" cy="412.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Restricted: 0.38 J</title></circle>
+<circle cx="957.6" cy="384.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Scalars: 0.54 J</title></circle>
+<circle cx="1051.5" cy="296.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Scopes: 1.62 J</title></circle>
+<circle cx="1145.9" cy="209.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Steps: 4.70 J</title></circle>
+<circle cx="1025.9" cy="322.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Symbolic: 1.17 J</title></circle>
+<circle cx="964.9" cy="376.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Unaligned: 0.60 J</title></circle>
+<circle cx="978.4" cy="365.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Waiting: 0.69 J</title></circle>
+<circle cx="1016.5" cy="329.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleSep.Statements.Wide: 1.08 J</title></circle>
+<circle cx="865.9" cy="467.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Measure: 0.19 J</title></circle>
+<circle cx="969.4" cy="375.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Memory: 0.61 J</title></circle>
+<circle cx="918.2" cy="421.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.Milestones: 0.34 J</title></circle>
+<circle cx="910.0" cy="428.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.State.Blocks: 0.31 J</title></circle>
+<circle cx="884.6" cy="449.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTriples.State.Messages: 0.24 J</title></circle>
+<circle cx="907.6" cy="426.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.ByHand: 0.32 J</title></circle>
+<circle cx="1066.2" cy="284.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Cells: 1.86 J</title></circle>
+<circle cx="1068.1" cy="283.3" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Entry: 1.89 J</title></circle>
+<circle cx="1082.9" cy="268.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Givens: 2.28 J</title></circle>
+<circle cx="919.6" cy="416.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holder: 0.36 J</title></circle>
+<circle cx="1041.2" cy="306.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Arrays: 1.41 J</title></circle>
+<circle cx="1080.1" cy="269.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Data: 2.26 J</title></circle>
+<circle cx="1080.6" cy="268.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Elements: 2.26 J</title></circle>
+<circle cx="997.0" cy="347.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Local: 0.85 J</title></circle>
+<circle cx="1028.0" cy="318.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Mending: 1.22 J</title></circle>
+<circle cx="1069.6" cy="279.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Objects: 1.98 J</title></circle>
+<circle cx="979.8" cy="363.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Pair: 0.70 J</title></circle>
+<circle cx="1038.8" cy="309.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Part: 1.38 J</title></circle>
+<circle cx="1078.7" cy="272.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Holders.Shell: 2.18 J</title></circle>
+<circle cx="1076.8" cy="274.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Copying: 2.11 J</title></circle>
+<circle cx="937.5" cy="401.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Markers: 0.44 J</title></circle>
+<circle cx="896.0" cy="439.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Items.Stages: 0.28 J</title></circle>
+<circle cx="961.6" cy="379.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Lengthening: 0.58 J</title></circle>
+<circle cx="1004.6" cy="339.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Loans: 0.94 J</title></circle>
+<circle cx="950.3" cy="389.6" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Citations: 0.51 J</title></circle>
+<circle cx="1035.6" cy="313.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Constants: 1.31 J</title></circle>
+<circle cx="1107.1" cy="247.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Holder: 2.95 J</title></circle>
+<circle cx="1017.2" cy="329.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Inherited: 1.08 J</title></circle>
+<circle cx="1066.7" cy="282.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Integers: 1.90 J</title></circle>
+<circle cx="1070.9" cy="280.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Lanes: 1.95 J</title></circle>
+<circle cx="1070.4" cy="282.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Loans: 1.92 J</title></circle>
+<circle cx="987.9" cy="356.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Reserves: 0.77 J</title></circle>
+<circle cx="1119.7" cy="235.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Proofs.Scalars: 3.42 J</title></circle>
+<circle cx="1074.4" cy="275.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Ranges: 2.08 J</title></circle>
+<circle cx="1086.7" cy="265.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Accesses: 2.37 J</title></circle>
+<circle cx="1097.1" cy="254.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Calls.Changes: 2.71 J</title></circle>
+<circle cx="1098.3" cy="251.0" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Control: 2.82 J</title></circle>
+<circle cx="1013.6" cy="331.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Goals: 1.04 J</title></circle>
+<circle cx="1062.6" cy="286.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Lending.LentObjects: 1.82 J</title></circle>
+<circle cx="977.6" cy="364.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Lifetimes: 0.69 J</title></circle>
+<circle cx="1010.1" cy="333.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Locals: 1.01 J</title></circle>
+<circle cx="1022.9" cy="320.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Openings: 1.20 J</title></circle>
+<circle cx="1015.8" cy="327.2" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Sealing: 1.10 J</title></circle>
+<circle cx="1096.7" cy="256.9" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Slices: 2.62 J</title></circle>
+<circle cx="1064.8" cy="284.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Switches: 1.86 J</title></circle>
+<circle cx="1047.6" cy="298.5" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Variables: 1.57 J</title></circle>
+<circle cx="903.7" cy="433.8" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.VariantFacts: 0.29 J</title></circle>
+<circle cx="1042.9" cy="305.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Rules.Vectors.Arrays: 1.45 J</title></circle>
+<circle cx="1055.5" cy="295.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Scalars: 1.64 J</title></circle>
+<circle cx="912.5" cy="426.1" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Shape: 0.32 J</title></circle>
+<circle cx="915.9" cy="420.7" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Shapes: 0.35 J</title></circle>
+<circle cx="1060.1" cy="288.4" r="4.5" fill="#257de0" stroke="#ffffff" stroke-width="1.5"><title>RattleTyping.Values: 1.78 J</title></circle>
+<line x1="848.7" y1="482.2" x2="1151.3" y2="206.4" stroke="#666666" stroke-width="1.5" stroke-dasharray="6 4"/>
+<text x="24.0" y="584.0" font-size="13" fill="#666666" text-anchor="start" font-weight="400">All axes are logarithmic. Size and both step counts combined miss by 10.4–10.5%. Size alone 23.9–24.7%, steps alone 20.9–21.3%. Data: rattle-zlib-energy E39, AnTT at commit 3237c14.</text>
+</svg>

@@ -1,0 +1,11 @@
+3237c1496bb7566637d2bacf51c67d8c984d4e56
+cargo 1.99.0-nightly (eb98b54bc 2026-08-11)
+rustc 1.99.0-nightly (d453bdd8f 2026-08-14)
+cargo build --release --locked -p antt
+gcc (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0
+aae50dad94e8a0fe49c902c13e2b0bb5cb01aac24464e100e5459c917ae664e4  /mnt/e39build/out/antt
+	linux-vdso.so.1 (0x000070a9df6d5000)
+	libgcc_s.so.1 => /lib/x86_64-linux-gnu/libgcc_s.so.1 (0x000070a9dc724000)
+	libc.so.6 => /lib/x86_64-linux-gnu/libc.so.6 (0x000070a9dc400000)
+	/lib64/ld-linux-x86-64.so.2 (0x000070a9df6d7000)
+BUILD-DONE
